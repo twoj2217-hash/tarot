@@ -849,6 +849,39 @@
       .cta-form { flex-direction: column; align-items: stretch; }
       .cta-input { max-width: 100%; }
       .btn-primary { width: 100%; justify-content: center; }
+
+      /* ── Tarot section mobile ── */
+      .tarot-area {
+        height: clamp(240px, 72vw, 340px);
+        margin-top: 0;
+      }
+      #tarot-section .section-title { font-size: clamp(1.55rem,6vw,2.2rem); }
+      #tarot-section .section-sub   { font-size: .85rem; margin-bottom: 1.8rem; }
+
+      /* ── Selection bar mobile ── */
+      #selection-bar { padding: .7rem 1rem; gap: .75rem; }
+      .sel-bar-text  { font-size: .8rem; }
+      .sel-bar-btn   { padding: .55rem 1rem; font-size: .82rem; }
+
+      /* ── Fate modal → bottom sheet on mobile ── */
+      .fate-modal   { padding: 0; align-items: flex-end; }
+      .fate-panel   {
+        width: 100%; border-radius: 22px 22px 0 0;
+        max-height: 88vh; padding: 1.4rem 1rem 1.6rem;
+      }
+      .fate-card-item {
+        width: clamp(68px, 17vw, 88px);
+        padding: .7rem .45rem .65rem;
+        border-radius: 14px;
+      }
+      .fci-sym  { font-size: 1.6rem; }
+      .fci-name { font-size: .58rem; }
+      .fci-kw   { font-size: .52rem; }
+      .fate-actions {
+        flex-direction: column; gap: .65rem;
+      }
+      .fate-btn-reset { width: 100%; padding: .8rem 1rem; }
+      .fate-actions .btn-primary { width: 100%; }
     }
   </style>
 </head>
@@ -1661,7 +1694,7 @@ function openFateModal() {
 function closeFateModal(doReset) {
   document.getElementById('fateModal').classList.remove('open');
   document.body.style.overflow = '';
-  if (doReset) resetTarot();
+  if (doReset) goToTarot();
 }
 
 function proceedFromModal() {
