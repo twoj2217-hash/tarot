@@ -64,12 +64,15 @@
       position: fixed; top: 0; left: 0; right: 0; z-index: 200;
       padding: 1rem clamp(1.25rem,5vw,3rem);
       display: flex; justify-content: space-between; align-items: center;
-      background: rgba(250,247,255,.9);
+      background: rgba(8,4,20,.6);
       backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      transition: background .3s;
+      border-bottom: 1px solid rgba(155,111,224,.18);
+      transition: background .4s, border-color .4s;
     }
-    nav.scrolled { background: rgba(250,247,255,.98); }
+    nav.scrolled {
+      background: rgba(250,247,255,.97);
+      border-bottom: 1px solid var(--border);
+    }
     .nav-logo {
       font-size: 1.05rem; font-weight: 700; letter-spacing: -.02em;
       background: linear-gradient(120deg, var(--accent), var(--accent3));
@@ -115,6 +118,7 @@
     .gradient-text {
       background: linear-gradient(120deg, var(--accent), var(--accent3));
       background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(155,111,224,.45));
     }
 
     /* ─── SECTION ORNAMENT DIVIDER ─── */
@@ -130,6 +134,7 @@
     .sect-div-orn {
       font-size: .7rem; color: var(--accent2); letter-spacing: .2em;
       opacity: .7; white-space: nowrap;
+      text-shadow: 0 0 12px rgba(155,111,224,.7), 0 0 24px rgba(155,111,224,.3);
     }
 
     /* gradient bridge to dark section */
@@ -148,18 +153,44 @@
       align-items: center; justify-content: center; text-align: center;
       position: relative; overflow: hidden;
       padding: 6rem 1.25rem 4rem;
-      background: linear-gradient(160deg, #EDE0FF 0%, #F5E8FF 30%, #FFE8F5 65%, #FFF4EB 100%);
+      background: linear-gradient(160deg, #0C0520 0%, #160834 50%, #0A0318 100%);
     }
 
-    /* Dot grid (purposeful: shows density/cosmos without random float) */
+    /* Star field — mystical cosmos atmosphere */
     #hero::before {
       content: '';
       position: absolute; inset: 0; z-index: 0;
-      background-image: radial-gradient(circle, rgba(155,111,224,.32) 1px, transparent 1px);
-      background-size: 36px 36px;
-      mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, black 40%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, black 40%, transparent 100%);
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.70) 1px, transparent 1px),
+        radial-gradient(circle, rgba(200,168,255,.50) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255,255,255,.35) 1px, transparent 1px);
+      background-size: 80px 80px, 53px 53px, 37px 37px;
+      background-position: 0 0, 26px 26px, 13px 13px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
     }
+
+    /* Ambient glow blobs */
+    #hero::after {
+      content: '';
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 45% 45% at 25% 35%, rgba(155,111,224,.22), transparent),
+        radial-gradient(ellipse 35% 35% at 75% 65%, rgba(240,160,196,.14), transparent),
+        radial-gradient(ellipse 30% 30% at 60% 20%, rgba(129,140,248,.1), transparent);
+      pointer-events: none;
+    }
+
+    /* Hero dark-mode text overrides */
+    #hero .hero-title { color: rgba(255,255,255,.95); }
+    #hero .hero-sub   { color: rgba(200,175,240,.72); }
+    #hero .hero-badge {
+      background: rgba(155,111,224,.18);
+      border-color: rgba(155,111,224,.35);
+      color: rgba(210,180,255,.9);
+    }
+    #hero .hero-stat       { color: rgba(200,175,240,.65); }
+    #hero .hero-stat strong { color: var(--accent2); }
 
     .hero-content { position: relative; z-index: 2; max-width: 800px; }
 
@@ -223,8 +254,8 @@
     .hcard {
       width: clamp(72px,13vw,100px); height: clamp(120px,22vw,168px);
       border-radius: 14px; position: relative; overflow: hidden;
-      border: 1.5px solid rgba(255,255,255,.6);
-      box-shadow: 0 8px 28px rgba(155,111,224,.2);
+      border: 1.5px solid rgba(255,255,255,.5);
+      box-shadow: 0 8px 28px rgba(155,111,224,.45), 0 0 32px rgba(155,111,224,.25), inset 0 1px 0 rgba(255,255,255,.2);
     }
     .hcard::before {
       content: ''; position: absolute; inset: 7px;
@@ -825,6 +856,49 @@
       font-size: clamp(.54rem,1.2vw,.62rem);
       color: rgba(155,111,224,.72); text-align: center; font-style: italic; line-height: 1.35;
     }
+    .fci-advice {
+      font-size: .52rem; font-weight: 700; letter-spacing: .06em;
+      background: rgba(155,111,224,.18); border: 1px solid rgba(155,111,224,.32);
+      border-radius: 6px; padding: .2rem .5rem;
+      color: rgba(200,168,255,.85); margin-top: .1rem;
+    }
+    .fate-pattern {
+      margin: 0 0 1.4rem; text-align: left;
+      background: linear-gradient(135deg,rgba(155,111,224,.14),rgba(129,140,248,.06));
+      border: 1px solid rgba(155,111,224,.35); border-radius: 14px;
+      padding: .9rem 1.15rem;
+    }
+    .fate-pattern-label {
+      font-size: .62rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      color: rgba(155,111,224,.7); margin-bottom: .3rem;
+    }
+    .fate-pattern-title {
+      font-size: 1.05rem; font-weight: 800; color: #fff; margin-bottom: .35rem;
+    }
+    .fate-pattern-rare {
+      display: inline-block; font-size: .67rem;
+      background: rgba(155,111,224,.18); border: 1px solid rgba(155,111,224,.28);
+      border-radius: 99px; padding: .15rem .65rem; color: rgba(200,168,255,.8);
+      margin-bottom: .5rem;
+    }
+    .fate-pattern-desc {
+      font-size: .8rem; color: rgba(200,175,240,.6); line-height: 1.65;
+    }
+    .fate-summary {
+      margin: 1.2rem 0 1.5rem; text-align: left;
+      background: rgba(255,255,255,.03); border: 1px solid rgba(155,111,224,.18);
+      border-radius: 12px; padding: 1rem 1.2rem;
+    }
+    .fate-summary-visible {
+      font-size: .84rem; color: rgba(220,205,255,.88); line-height: 1.78; margin-bottom: .55rem;
+    }
+    .fate-summary-blurred {
+      font-size: .84rem; color: rgba(220,205,255,.88); line-height: 1.78;
+      filter: blur(5px); user-select: none; pointer-events: none;
+    }
+    .fate-micro {
+      font-size: .74rem; color: rgba(200,175,240,.45); text-align: center; margin-bottom: .7rem;
+    }
     .fate-divider {
       width: 52px; height: 1px; margin: .4rem auto 1.8rem;
       background: linear-gradient(90deg,transparent,rgba(155,111,224,.45),transparent);
@@ -929,6 +1003,9 @@
     </div>
   </div>
 </section>
+
+<!-- ── 다크 히어로 → 라이트 브릿지 ── -->
+<div class="bridge-light"></div>
 
 <!-- ── 섹션 구분 ── -->
 <div class="sect-div">
@@ -1111,13 +1188,11 @@
     <div class="cta-box">
       <p class="section-label" style="justify-content:center"><span class="sect-num">05 —</span> 무료 심층 상담</p>
       <h2 class="cta-title">카드 한 장에서 시작된 이야기, <span class="gradient-text">전문가와 함께 풀어봐요</span></h2>
-      <p class="cta-sub">연락처를 남기시면 전문 타로리더가 <strong>24시간 이내에 직접 연락드려요.</strong></p>
+      <p class="cta-sub">아래 버튼을 누르면 신청 폼으로 이동합니다. 전문 타로리더가 <strong>24시간 이내에 직접 연락드려요.</strong></p>
 
-      <form class="cta-form" id="ctaForm" onsubmit="handleCTA(event)">
-        <input type="text" name="botcheck" value="" tabindex="-1" autocomplete="off" style="display:none;position:absolute;left:-9999px">
-        <input class="cta-input" id="ctaInput" name="name" type="text" placeholder<input class="연락처와 카카오 아이디 또는 이름을 남겨주세요">
-        <button class="btn-primary" id="ctaBtn" type="submit">24시간 내 무료 상담 받기</button>
-      </form>
+      <div class="cta-form">
+        <a class="btn-primary" href="https://smore.im/form/8nGKSlmsBY" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">24시간 내 무료 상담 받기</a>
+      </div>
 
       <div class="cta-perks">
         <span>✦ 완전 무료</span>
@@ -1155,11 +1230,14 @@
     <div class="fate-eyebrow">✦ 운명의 신호 ✦</div>
     <h2 class="fate-main-title" id="fateModalTitle">당신이 선택한 <span>5장의 운명 카드</span></h2>
     <p class="fate-sub">카드가 전하는 메시지를 전문 리더와 함께 풀어보세요</p>
+    <div class="fate-pattern" id="fatePattern"></div>
     <div class="fate-cards-row" id="fateCardList"></div>
+    <div class="fate-summary" id="fateSummary"></div>
     <div class="fate-divider"></div>
+    <p class="fate-micro">✦ 분석이 완료되었습니다 — 리포트를 열어볼까요?</p>
     <div class="fate-actions">
       <button class="fate-btn-reset" onclick="closeFateModal(true)">↺ 다시 선택</button>
-      <button class="btn-primary" onclick="proceedFromModal()">🌟 운명 분석 받기</button>
+      <button class="btn-primary" onclick="proceedFromModal()">내 카드 리딩 리포트 확인하기 →</button>
     </div>
   </div>
 </div>
@@ -1183,7 +1261,8 @@ window.addEventListener('scroll', ()=>{
   const scrollTop = window.scrollY;
   const docH = document.documentElement.scrollHeight - window.innerHeight;
   document.getElementById('progress-bar').style.width = (scrollTop / docH * 100) + '%';
-  document.getElementById('main-nav').classList.toggle('scrolled', scrollTop > 20);
+  const heroH = document.getElementById('hero')?.offsetHeight ?? window.innerHeight;
+  document.getElementById('main-nav').classList.toggle('scrolled', scrollTop > heroH * 0.82);
   const sticky = document.getElementById('stickyCTA');
   sticky.classList.toggle('visible', scrollTop > 500);
 }, {passive:true});
@@ -1194,133 +1273,133 @@ const DECK = [
   { sym:'🌈', arc:'THE FOOL',
     title:'광대 — 새로운 시작',
     desc:'지금 당신은 아직 펼쳐지지 않은 이야기의 첫 페이지 앞에 서 있어요. 완벽하게 준비되지 않아도 괜찮아요, 일단 한 발을 내딛는 용기가 전부예요. 두려움보다 설렘이 앞서야 할 순간이에요. 새로운 시작은 항상 어딘가 어설프고 무모해 보이는 법이니까요.',
-    tease:'광대 카드가 예고하는 당신의 첫걸음이 어디로 향할지, 전문 리더와 함께 확인해 보세요', g:'tc-g4' },
+    tease:'광대 카드가 예고하는 당신의 첫걸음이 어디로 향할지, 전문 리더와 함께 확인해 보세요', type:'start', g:'tc-g4' },
 
   // 1 — The Magician
   { sym:'✨', arc:'THE MAGICIAN',
     title:'마법사 — 잠재력의 발현',
     desc:'지금 당신 손 안에는 생각보다 많은 것들이 이미 쥐어져 있어요. 아직 꺼내지 않은 재능과 가능성이 당신 안에서 기다리고 있어요. 의심 대신 집중을 선택하면 원하는 것을 현실로 만들 수 있는 시기예요. 지금이 바로 행동에 옮길 때예요.',
-    tease:'마법사 카드가 드러내는 당신만의 숨겨진 가능성, 리더와 함께 구체적으로 풀어봐요', g:'tc-g1' },
+    tease:'마법사 카드가 드러내는 당신만의 숨겨진 가능성, 리더와 함께 구체적으로 풀어봐요', type:'action', g:'tc-g1' },
 
   // 2 — The High Priestess
   { sym:'🌊', arc:'THE HIGH PRIESTESS',
     title:'여교황 — 내면의 지혜',
     desc:'지금은 외부의 소음보다 내면의 목소리를 들을 때예요. 누군가의 말이나 눈치에 흔들리지 말고, 조용히 자신 안으로 들어가 보세요. 이미 당신은 알고 있어요, 다만 인정하기가 두려웠을 뿐이에요. 답은 밖이 아닌 안에 있어요.',
-    tease:'여교황 카드가 전하는 당신 내면의 목소리, 전문 상담에서 더 자세히 풀어드릴게요', g:'tc-g3' },
+    tease:'여교황 카드가 전하는 당신 내면의 목소리, 전문 상담에서 더 자세히 풀어드릴게요', type:'inner', g:'tc-g3' },
 
   // 3 — The Empress
   { sym:'🌺', arc:'THE EMPRESS',
     title:'여황제 — 풍요와 창조',
     desc:'지금은 당신이 가진 감성과 창의력이 빛을 발할 시기예요. 억눌러 왔던 표현들을 조금씩 꺼내봐도 좋아요. 관계도, 일도, 당신이 관심을 쏟는 모든 것들이 천천히 무르익고 있어요. 풍요는 억지로 끌어당기는 게 아니라 자연스럽게 넘쳐 흐르는 거예요.',
-    tease:'여황제가 예고하는 풍요로운 변화의 구체적인 방향, 리더와 함께 확인해 보세요', g:'tc-g1' },
+    tease:'여황제가 예고하는 풍요로운 변화의 구체적인 방향, 리더와 함께 확인해 보세요', type:'growth', g:'tc-g1' },
 
   // 4 — The Emperor
   { sym:'🏔️', arc:'THE EMPEROR',
     title:'황제 — 안정과 구조',
     desc:'지금 당신에게 필요한 건 흔들리지 않는 중심이에요. 감정에 휩쓸리기보다 한 발짝 물러서서 전체를 바라보는 시각이 도움이 될 거예요. 작은 루틴과 구조가 지금의 불안을 잠재울 수 있어요. 스스로의 삶을 설계하는 건 결국 당신이에요.',
-    tease:'황제 카드가 알려주는 지금 당신에게 필요한 안정의 방향, 전문 상담으로 확인해 보세요', g:'tc-g5' },
+    tease:'황제 카드가 알려주는 지금 당신에게 필요한 안정의 방향, 전문 상담으로 확인해 보세요', type:'stable', g:'tc-g5' },
 
   // 5 — The Hierophant
   { sym:'🗝️', arc:'THE HIEROPHANT',
     title:'교황 — 배움과 신뢰',
     desc:'지금은 혼자 모든 걸 해결하려 하기보다 믿을 수 있는 누군가를 찾아볼 때예요. 선생님이든, 멘토든, 커뮤니티든 나보다 조금 더 앞서간 사람의 말에 귀 기울여 보세요. 이미 검증된 방법들 안에 당신에게 맞는 길이 숨어 있을 수 있어요. 배움은 언제나 새로운 문을 열어줘요.',
-    tease:'교황 카드가 가리키는 당신에게 맞는 배움과 연결의 실마리, 리더와 함께 찾아봐요', g:'tc-g2' },
+    tease:'교황 카드가 가리키는 당신에게 맞는 배움과 연결의 실마리, 리더와 함께 찾아봐요', type:'stable', g:'tc-g2' },
 
   // 6 — The Lovers
   { sym:'❤️', arc:'THE LOVERS',
     title:'연인 — 선택과 연결',
     desc:'중요한 선택 앞에 서 있는 당신에게, 이 카드는 말해요. 머리가 아닌 가슴이 이끄는 방향으로 가세요. 그 선택이 관계든 진로든, 진정한 연결은 용기 있는 선택에서 시작돼요. 정답은 없어요, 당신이 선택한 길이 정답이 되는 거예요.',
-    tease:'연인 카드가 당신의 관계와 선택에 대해 전하는 메시지, 리더와 함께 풀어봐요', g:'tc-g2' },
+    tease:'연인 카드가 당신의 관계와 선택에 대해 전하는 메시지, 리더와 함께 풀어봐요', type:'relation', g:'tc-g2' },
 
   // 7 — The Chariot
   { sym:'⚡', arc:'THE CHARIOT',
     title:'전차 — 의지와 돌파',
     desc:'지금 당신은 가야 할 방향을 알면서도 망설이고 있어요. 불확실함이 두렵겠지만 멈추는 것이 더 손해인 순간이에요. 두 발을 모아 앞으로 나아가는 집중력과 의지가 지금 당신에게 가장 필요한 에너지예요. 엑셀을 밟을 타이밍이에요.',
-    tease:'전차 카드가 알려주는 지금 당신이 돌파해야 할 것, 전문 상담에서 구체적으로 알아봐요', g:'tc-g5' },
+    tease:'전차 카드가 알려주는 지금 당신이 돌파해야 할 것, 전문 상담에서 구체적으로 알아봐요', type:'action', g:'tc-g5' },
 
   // 8 — Strength
   { sym:'🔥', arc:'STRENGTH',
     title:'힘 — 내면의 용기',
     desc:'진짜 강함은 억세게 버티는 것이 아니라 부드럽게 품는 데 있어요. 지금 상황이 버겁게 느껴지더라도 당신 안에는 이미 그것을 감당할 힘이 있어요. 자신을 믿는 것, 그게 모든 것의 시작이에요. 조금 더 자신에게 너그러워져도 괜찮아요.',
-    tease:'힘 카드가 알려주는 지금 당신에게 필요한 구체적인 행동, 전문 상담에서 확인해 보세요', g:'tc-g2' },
+    tease:'힘 카드가 알려주는 지금 당신에게 필요한 구체적인 행동, 전문 상담에서 확인해 보세요', type:'inner', g:'tc-g2' },
 
   // 9 — The Hermit
   { sym:'🕯️', arc:'THE HERMIT',
     title:'은둔자 — 성찰과 고독',
     desc:'지금은 잠시 소음을 줄이고 혼자만의 시간이 필요한 때예요. SNS를 끄고, 남과의 비교를 멈추고, 조용히 자신에게 집중해 보세요. 고독은 외로움이 아니라 자기 자신을 더 깊이 이해하는 과정이에요. 그 침묵 안에서 다음 방향이 보이기 시작할 거예요.',
-    tease:'은둔자 카드가 전하는 지금 당신에게 필요한 성찰의 방향, 리더와 함께 찾아봐요', g:'tc-g3' },
+    tease:'은둔자 카드가 전하는 지금 당신에게 필요한 성찰의 방향, 리더와 함께 찾아봐요', type:'inner', g:'tc-g3' },
 
   // 10 — Wheel of Fortune
   { sym:'🎡', arc:'WHEEL OF FORTUNE',
     title:'운명의 수레바퀴 — 전환점',
     desc:'지금이 바로 중요한 흐름의 전환점에 서 있는 시기예요. 모든 것이 정체된 것 같아도 실은 보이지 않는 곳에서 변화가 이미 시작되고 있어요. 기회는 생각보다 가까운 곳에 있어요. 흐름에 몸을 맡기고, 오는 것을 두려움 없이 받아보세요.',
-    tease:'수레바퀴가 예고하는 당신 삶의 전환 시점과 방향, 전문 상담에서 구체적으로 알아봐요', g:'tc-g4' },
+    tease:'수레바퀴가 예고하는 당신 삶의 전환 시점과 방향, 전문 상담에서 구체적으로 알아봐요', type:'change', g:'tc-g4' },
 
   // 11 — Justice
   { sym:'⚖️', arc:'JUSTICE',
     title:'정의 — 균형과 책임',
     desc:'지금 당신이 느끼는 답답함은 어딘가 균형이 깨진 데서 비롯된 걸 수 있어요. 관계에서든 일에서든, 내가 너무 주고 있지는 않은지 혹은 너무 외면하고 있지는 않은지 돌아볼 시간이에요. 정직하게 자신을 들여다보는 것이 변화의 시작이에요. 공정함은 남에게만이 아니라 나 자신에게도 필요해요.',
-    tease:'정의 카드가 보여주는 지금 당신의 상황 속 균형점, 전문 리더와 함께 확인해요', g:'tc-g5' },
+    tease:'정의 카드가 보여주는 지금 당신의 상황 속 균형점, 전문 리더와 함께 확인해요', type:'stable', g:'tc-g5' },
 
   // 12 — The Hanged Man
   { sym:'🌿', arc:'THE HANGED MAN',
     title:'매달린 사람 — 기다림과 전환',
     desc:'지금은 억지로 무언가를 밀어붙이기보다 멈추고 기다리는 것이 더 현명한 때예요. 같은 상황을 다른 각도에서 바라보면 보이지 않던 것들이 보이기 시작해요. 지금의 정체감은 도약을 위한 준비 과정일 수 있어요. 손을 놓는 것이 오히려 새로운 것을 잡을 수 있게 해줘요.',
-    tease:'매달린 사람 카드가 전하는 기다림의 진짜 의미, 리더와 함께 더 깊이 풀어봐요', g:'tc-g3' },
+    tease:'매달린 사람 카드가 전하는 기다림의 진짜 의미, 리더와 함께 더 깊이 풀어봐요', type:'inner', g:'tc-g3' },
 
   // 13 — Death
   { sym:'🦋', arc:'DEATH',
     title:'죽음 — 변화와 탈피',
     desc:'걱정하지 마세요, 이 카드는 끝이 아니라 변화를 이야기해요. 지금 당신의 삶에서 낡아버린 무언가를 놓아줄 때가 된 거예요. 오래된 습관, 맞지 않는 관계, 자신을 옭아매는 믿음들. 그것들을 내려놓아야 진짜 새로운 챕터가 시작돼요.',
-    tease:'죽음 카드가 예고하는 당신 삶의 변화와 새로운 시작, 전문 상담에서 자세히 알아봐요', g:'tc-g1' },
+    tease:'죽음 카드가 예고하는 당신 삶의 변화와 새로운 시작, 전문 상담에서 자세히 알아봐요', type:'change', g:'tc-g1' },
 
   // 14 — Temperance
   { sym:'🌸', arc:'TEMPERANCE',
     title:'절제 — 조화와 균형',
     desc:'지금 당신에게는 잠깐의 속도 조절이 필요해요. 너무 많은 것을 동시에 붙잡으려다 지치지 않았나요. 모든 것을 한 번에 해결하려 하지 않아도 돼요. 천천히, 하나씩, 지금 이 순간에 집중하는 것이 오히려 가장 빠른 길일 수 있어요.',
-    tease:'절제 카드가 알려주는 지금 당신에게 맞는 페이스와 방향, 리더와 함께 찾아봐요', g:'tc-g4' },
+    tease:'절제 카드가 알려주는 지금 당신에게 맞는 페이스와 방향, 리더와 함께 찾아봐요', type:'stable', g:'tc-g4' },
 
   // 15 — The Devil
   { sym:'🔗', arc:'THE DEVIL',
     title:'악마 — 집착과 해방',
     desc:'지금 당신을 붙잡고 있는 것이 뭔지 알고 있나요. 두려움인지, 남의 시선인지, 아니면 놓기 싫은 관계인지. 그 사슬은 사실 언제든지 풀 수 있어요. 벗어나고 싶다면, 먼저 그것이 자신을 옭아매고 있다는 걸 인정하는 것부터 시작해요.',
-    tease:'악마 카드가 드러내는 당신을 가로막는 것과 해방의 실마리, 전문 상담으로 알아봐요', g:'tc-g2' },
+    tease:'악마 카드가 드러내는 당신을 가로막는 것과 해방의 실마리, 전문 상담으로 알아봐요', type:'change', g:'tc-g2' },
 
   // 16 — The Tower
   { sym:'⛈️', arc:'THE TOWER',
     title:'탑 — 붕괴와 각성',
     desc:'갑작스러운 변화나 충격이 있었나요. 무너지는 것처럼 느껴지는 순간이지만, 사실 이건 오래된 허상이 걷히는 과정일 수 있어요. 진짜 토대 위에 다시 세우기 위한 필연적인 과정이에요. 무너진 뒤에야 비로소 무엇이 진짜인지 보이는 법이에요.',
-    tease:'탑 카드가 보여주는 지금 당신에게 일어나는 변화의 진짜 의미, 리더와 함께 풀어봐요', g:'tc-g5' },
+    tease:'탑 카드가 보여주는 지금 당신에게 일어나는 변화의 진짜 의미, 리더와 함께 풀어봐요', type:'change', g:'tc-g5' },
 
   // 17 — The Star
   { sym:'⭐', arc:'THE STAR',
     title:'별 — 희망과 회복',
     desc:'가장 어두운 밤에야 별이 가장 밝게 빛나요. 지쳐있는 지금도 당신의 앞길을 비추는 빛은 꺼지지 않았어요. 포기하지 않고 한 발씩 나아가고 있는 자신을 믿어봐요. 지금의 노력이 쌓여 반드시 빛을 발하는 순간이 와요.',
-    tease:'별 카드가 전하는 구체적인 희망의 시기와 방향, 전문 상담에서 확인해 보세요', g:'tc-g5' },
+    tease:'별 카드가 전하는 구체적인 희망의 시기와 방향, 전문 상담에서 확인해 보세요', type:'growth', g:'tc-g5' },
 
   // 18 — The Moon
   { sym:'🌙', arc:'THE MOON',
     title:'달 — 직관과 불안',
     desc:'지금 당신 안에는 아직 언어로 설명하기 어려운 감정들이 흔들리고 있어요. 불안할 수 있어요, 앞이 잘 보이지 않는 것 같은 느낌도 들 수 있어요. 하지만 그 혼란 속에 당신의 진짜 직관이 숨어 있어요. 두려움을 억누르기보다 조용히 마주해 보세요.',
-    tease:'달 카드가 드러내는 당신의 숨겨진 감정과 직관의 메시지, 리더와 함께 풀어봐요', g:'tc-g1' },
+    tease:'달 카드가 드러내는 당신의 숨겨진 감정과 직관의 메시지, 리더와 함께 풀어봐요', type:'inner', g:'tc-g1' },
 
   // 19 — The Sun
   { sym:'☀️', arc:'THE SUN',
     title:'태양 — 기쁨과 성공',
     desc:'지금 당신 주변에는 생각보다 좋은 에너지가 모이고 있어요. 의심과 걱정을 잠시 내려놓고 지금 이 순간을 있는 그대로 느껴봐요. 오랫동안 바라왔던 것들이 서서히 현실로 다가오고 있어요. 당신은 충분히 그럴 자격이 있어요.',
-    tease:'태양 카드가 비추는 당신의 성공과 기쁨의 구체적인 영역, 전문 리더와 확인해요', g:'tc-g4' },
+    tease:'태양 카드가 비추는 당신의 성공과 기쁨의 구체적인 영역, 전문 리더와 확인해요', type:'growth', g:'tc-g4' },
 
   // 20 — Judgement
   { sym:'🎺', arc:'JUDGEMENT',
     title:'심판 — 각성과 재출발',
     desc:'과거의 선택과 지금의 자신 사이에서 무언가 화해가 필요한 시간일 수 있어요. 스스로를 너무 오래 판단하고 심판해 왔다면, 이제 용서하고 새롭게 시작해도 돼요. 지금 들리는 내면의 부름에 귀 기울여 보세요. 다시 일어서는 힘이 당신 안에 있어요.',
-    tease:'심판 카드가 전하는 당신의 재출발을 위한 메시지, 전문 상담에서 자세히 풀어봐요', g:'tc-g3' },
+    tease:'심판 카드가 전하는 당신의 재출발을 위한 메시지, 전문 상담에서 자세히 풀어봐요', type:'inner', g:'tc-g3' },
 
   // 21 — The World
   { sym:'🌍', arc:'THE WORLD',
     title:'세계 — 완성과 성취',
     desc:'오랫동안 해온 노력들이 하나로 모아지는 시기예요. 아직 실감이 나지 않더라도 당신은 분명히 한 챕터를 마무리하고 있어요. 이 완성이 끝이 아니라 더 넓은 세계로 나아가는 시작이에요. 스스로를 충분히 축하해 줘도 돼요.',
-    tease:'세계 카드가 예고하는 당신의 완성과 다음 단계, 리더와 함께 구체적으로 그려봐요', g:'tc-g1' },
+    tease:'세계 카드가 예고하는 당신의 완성과 다음 단계, 리더와 함께 구체적으로 그려봐요', type:'growth', g:'tc-g1' },
 ];
 
 const FLIP_DURATION = 650;
@@ -1667,26 +1746,75 @@ function onSelectionComplete(){
   scrollToSection('cta-section');
 }
 
-/* ── Fate Summary Modal ── */
+/* ── Fate Summary Modal — pattern detection ── */
+const CARD_PATTERNS = {
+  change:   { name:'운명의 교차점', rare:'상위 8%',  desc:'변화와 전환의 에너지가 집중된 배열이에요. 이런 조합은 전체의 8% 미만에서 나타납니다.' },
+  inner:    { name:'내면의 각성',   rare:'상위 11%', desc:'내면과 직관의 카드가 겹쳐진 배열로, 자신에 대한 깊은 통찰이 열리는 흐름이에요.' },
+  growth:   { name:'풍요의 여명',   rare:'상위 13%', desc:'성장과 희망의 에너지가 겹친 조합으로 긍정적인 흐름이 감지돼요.' },
+  stable:   { name:'중심의 재건',   rare:'상위 15%', desc:'균형과 안정을 향한 에너지가 강하게 흐르는 배열이에요.' },
+  action:   { name:'돌파의 서막',   rare:'상위 9%',  desc:'행동과 의지의 에너지가 겹친 배열로, 결단력이 요구되는 시기를 나타내요.' },
+  relation: { name:'연결의 재편',   rare:'상위 7%',  desc:'관계와 연결의 에너지가 중심에 자리한 드문 배열이에요.' },
+  start:    { name:'새벽의 출발',   rare:'상위 12%', desc:'새출발과 가능성의 에너지가 담긴 배열이에요.' },
+  mixed:    { name:'역전의 발판',   rare:'상위 5%',  desc:'서로 다른 에너지가 균형 있게 공존하는 전체 5% 미만의 희귀한 배열이에요.' },
+};
+
+function detectPattern(cards) {
+  const freq = {};
+  cards.forEach(c => { freq[c.type] = (freq[c.type] || 0) + 1; });
+  const sorted = Object.entries(freq).sort((a,b) => b[1]-a[1]);
+  const [topType, topCount] = sorted[0];
+  if (topCount >= 3) return CARD_PATTERNS[topType] || CARD_PATTERNS.mixed;
+  if (sorted.length >= 2 && sorted[0][1] === sorted[1][1]) return CARD_PATTERNS.mixed;
+  return CARD_PATTERNS[topType] || CARD_PATTERNS.mixed;
+}
+
+function generateSummary(cards) {
+  const n  = c => c.title.split(' — ')[0];
+  const kw = c => c.title.split(' — ')[1] || '';
+  const c1 = cards[0], c3 = cards[2], c5 = cards[4];
+  const blurSeed = c3.desc.split('. ')[0];
+  return {
+    visible: `당신의 카드 배열은 <strong>${n(c1)}</strong>(${kw(c1)})의 흐름으로 열리고 <strong>${n(c5)}</strong>(${kw(c5)})으로 닫혀요. 흐름의 중심에 자리한 <strong>${n(c3)}</strong>이 이 배열의 핵심 에너지를 쥐고 있어요.`,
+    blurred: `${blurSeed}. 그리고 이 흐름 속에서 당신에게 지금 가장 중요한 시그널은 바로...`,
+  };
+}
+
 function openFateModal() {
   const indices = TarotLogicManager.getSelected();
+  const cards   = indices.map(idx => DECK[idx]);
+
+  /* card list */
   const list = document.getElementById('fateCardList');
   list.innerHTML = '';
-  indices.forEach((idx, i) => {
-    const card = DECK[idx];
-    const parts = card.title.split(' — ');
-    const name  = parts[0];
-    const kw    = parts[1] || '';
-    const el    = document.createElement('div');
+  cards.forEach((card, i) => {
+    const name = card.title.split(' — ')[0];
+    const kw   = card.title.split(' — ')[1] || '';
+    const el   = document.createElement('div');
     el.className = 'fate-card-item';
     el.style.setProperty('--d', i);
     el.innerHTML =
-      `<span class="fci-num">No.${i + 1}</span>` +
+      `<span class="fci-num">No.${i+1}</span>` +
       `<span class="fci-sym">${card.sym}</span>` +
       `<span class="fci-name">${name}</span>` +
-      (kw ? `<span class="fci-kw">${kw}</span>` : '');
+      (kw ? `<span class="fci-kw">${kw}</span>` : '') +
+      `<span class="fci-advice">핵심 조언</span>`;
     list.appendChild(el);
   });
+
+  /* pattern badge */
+  const pat = detectPattern(cards);
+  document.getElementById('fatePattern').innerHTML =
+    `<div class="fate-pattern-label">배열 패턴</div>` +
+    `<div class="fate-pattern-title">${pat.name}</div>` +
+    `<span class="fate-pattern-rare">${pat.rare}</span>` +
+    `<div class="fate-pattern-desc">${pat.desc}</div>`;
+
+  /* summary + blur */
+  const sum = generateSummary(cards);
+  document.getElementById('fateSummary').innerHTML =
+    `<div class="fate-summary-visible">${sum.visible}</div>` +
+    `<div class="fate-summary-blurred">${sum.blurred}</div>`;
+
   document.getElementById('fateModal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
