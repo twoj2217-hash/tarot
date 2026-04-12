@@ -1,44 +1,62 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tarot Signals — 당신의 타로 시그널</title>
-  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-  <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous"></script>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://t1.kakaocdn.net">
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    rel="stylesheet">
   <style>
     :root {
-      --bg:      #FAF7FF;
-      --bg2:     #F3EEFF;
-      --text:    #2D1B5E;
-      --muted:   #8B7BAE;
-      --accent:  #9B6FE0;
+      --bg: #0C0520;
+      --bg2: #0A031A;
+      --text: rgba(255, 255, 255, .92);
+      --muted: rgba(200, 175, 240, .62);
+      --accent: #9B6FE0;
       --accent2: #D4A6F0;
       --accent3: #F0A0C4;
       --accent4: #F5C8A0;
-      --gold:    #C8A84B;
-      --border:  rgba(155,111,224,.15);
-      --card-bg: rgba(155,111,224,.06);
-      --card-border: rgba(155,111,224,.18);
-      --shadow:  rgba(155,111,224,.15);
-      --dark:    #0C0520;
-      --dark2:   #160834;
-      --dark-text: rgba(255,255,255,.92);
-      --dark-muted: rgba(200,175,240,.65);
-      --dark-border: rgba(155,111,224,.22);
+      --gold: #C8A84B;
+      --border: rgba(155, 111, 224, .22);
+      --card-bg: rgba(155, 111, 224, .10);
+      --card-border: rgba(155, 111, 224, .28);
+      --shadow: rgba(155, 111, 224, .25);
+      --dark: #0C0520;
+      --dark2: #160834;
+      --dark-text: rgba(255, 255, 255, .92);
+      --dark-muted: rgba(200, 175, 240, .65);
+      --dark-border: rgba(155, 111, 224, .22);
 
       --text-display: clamp(2.8rem, 8vw, 5.4rem);
       --text-h2: clamp(1.85rem, 5vw, 3.1rem);
       --text-h3: clamp(1.2rem, 3vw, 1.7rem);
       --text-body: clamp(0.95rem, 2vw, 1.1rem);
+
+      --radius-card: 16px;
+      --radius-btn: 12px;
+      --radius-section: 20px;
+      --transition: 160ms ease-out;
+      --pad-btn: 1rem 2rem;
     }
 
-    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 72px; /* ✅ Fix: nav offset */
+      scroll-padding-top: 72px;
+      /* ✅ Fix: nav offset */
     }
 
     body {
@@ -52,8 +70,12 @@
 
     /* ─── SCROLL PROGRESS BAR ─── */
     #progress-bar {
-      position: fixed; top: 0; left: 0; z-index: 9999;
-      height: 2px; width: 0%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      height: 2px;
+      width: 0%;
       background: linear-gradient(90deg, var(--accent), var(--accent3), var(--accent4));
       transition: width .08s linear;
       pointer-events: none;
@@ -61,301 +83,620 @@
 
     /* ─── NAV ─── */
     nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-      padding: 1rem clamp(1.25rem,5vw,3rem);
-      display: flex; justify-content: space-between; align-items: center;
-      background: rgba(8,4,20,.6);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      padding: 1rem clamp(1.25rem, 5vw, 3rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(8, 4, 20, .6);
       backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(155,111,224,.18);
+      border-bottom: 1px solid rgba(155, 111, 224, .18);
       transition: background .4s, border-color .4s;
     }
+
     nav.scrolled {
-      background: rgba(250,247,255,.97);
-      border-bottom: 1px solid var(--border);
+      background: rgba(10, 3, 26, .94);
+      border-bottom: 1px solid rgba(155, 111, 224, .28);
     }
+
     .nav-logo {
-      font-size: 1.05rem; font-weight: 700; letter-spacing: -.02em;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
       background: linear-gradient(120deg, var(--accent), var(--accent3));
-      background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
+
     .nav-btn {
       background: linear-gradient(135deg, var(--accent), #7B4FD0);
-      color: #fff; border: none; border-radius: 10px;
-      padding: .58rem 1.35rem; font-size: .88rem; font-weight: 700;
-      font-family: inherit; cursor: pointer;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: .58rem 1.35rem;
+      font-size: .88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
       transition: all 160ms ease-out;
-      box-shadow: 0 2px 12px rgba(155,111,224,.28);
+      box-shadow: 0 2px 12px rgba(155, 111, 224, .28);
     }
-    .nav-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(155,111,224,.4); }
-    .nav-btn:active { transform: translateY(0); }
+
+    .nav-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(155, 111, 224, .4);
+    }
+
+    .nav-btn:active {
+      transform: translateY(0);
+    }
 
     /* ─── LAYOUT ─── */
     .wrap {
-      max-width: 1160px; margin: 0 auto;
-      padding: clamp(5rem,11vw,8.5rem) clamp(1.25rem,5vw,2rem);
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: clamp(5rem, 11vw, 8.5rem) clamp(1.25rem, 5vw, 2rem);
     }
 
     /* ─── TYPOGRAPHY UTILS ─── */
     .section-label {
-      font-size: .72rem; font-weight: 700; letter-spacing: .18em;
-      text-transform: uppercase; color: var(--accent);
-      margin-bottom: .9rem; display: flex; align-items: center; gap: .5rem;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      text-shadow: 0 0 12px rgba(212, 166, 240, .40);
+      margin-bottom: .9rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
     }
+
     .sect-num {
-      font-size: .62rem; color: var(--accent2);
-      letter-spacing: .05em; font-variant-numeric: tabular-nums;
+      font-size: .62rem;
+      color: var(--accent2);
+      letter-spacing: .05em;
+      font-variant-numeric: tabular-nums;
     }
+
     .section-title {
-      font-size: var(--text-h2); font-weight: 800; line-height: 1.2;
-      margin-bottom: 1rem; letter-spacing: -.025em;
-      word-break: keep-all; overflow-wrap: break-word;
+      font-size: var(--text-h2);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      letter-spacing: -.025em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
+
     .section-sub {
-      font-size: var(--text-body); color: var(--muted);
-      max-width: 540px; margin: 0 auto 3.5rem; line-height: 1.8;
-      word-break: keep-all; overflow-wrap: break-word;
+      font-size: var(--text-body);
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 3.5rem;
+      line-height: 1.8;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
+
     .gradient-text {
       background: linear-gradient(120deg, var(--accent), var(--accent3));
-      background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 18px rgba(155,111,224,.45));
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(155, 111, 224, .45));
     }
 
     /* ─── SECTION ORNAMENT DIVIDER ─── */
     .sect-div {
-      display: flex; align-items: center; gap: 1.25rem;
-      max-width: 1160px; margin: 0 auto;
-      padding: 0 clamp(1.25rem,5vw,2rem);
-    }
-    .sect-div::before, .sect-div::after {
-      content: ''; flex: 1; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(155,111,224,.25), transparent);
-    }
-    .sect-div-orn {
-      font-size: .7rem; color: var(--accent2); letter-spacing: .2em;
-      opacity: .7; white-space: nowrap;
-      text-shadow: 0 0 12px rgba(155,111,224,.7), 0 0 24px rgba(155,111,224,.3);
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 5vw, 2rem);
     }
 
-    /* gradient bridge to dark section */
-    .bridge-dark {
-      height: 72px;
-      background: linear-gradient(to bottom, var(--bg), var(--dark));
+    .sect-div::before,
+    .sect-div::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(155, 111, 224, .40), transparent);
     }
+
+    .sect-div-orn {
+      font-size: .7rem;
+      color: var(--accent2);
+      letter-spacing: .2em;
+      opacity: .85;
+      white-space: nowrap;
+      text-shadow: 0 0 12px rgba(155, 111, 224, .7), 0 0 24px rgba(155, 111, 224, .3);
+    }
+
     .bridge-light {
       height: 72px;
-      background: linear-gradient(to bottom, var(--dark), #ffffff);
+      background: linear-gradient(to bottom, #0C0520, #120338);
+    }
+
+    /* hero → dark section 연결 */
+    .bridge-hero {
+      display: none;
+    }
+
+    /* dark section → CTA 직전 브릿지 */
+    .bridge-soft {
+      height: 56px;
+      background: linear-gradient(to bottom, #0C0520, #1A0840);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .fade-up,
+      .stagger-children>* {
+        transition: none !important;
+      }
+
+      .hcard {
+        animation: none !important;
+      }
+
+      .res-sym {
+        animation: none !important;
+      }
+
+      .hero-badge-dot {
+        animation: none !important;
+      }
     }
 
     /* ─── HERO ─── */
     #hero {
-      min-height: 100vh; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; text-align: center;
-      position: relative; overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
       padding: 6rem 1.25rem 4rem;
-      background: linear-gradient(160deg, #0C0520 0%, #160834 50%, #0A0318 100%);
+      background: linear-gradient(160deg, #1E0548 0%, #4A1090 28%, #9B2882 62%, #D04070 100%);
     }
 
-    /* Star field — mystical cosmos atmosphere */
-    #hero::before {
-      content: '';
-      position: absolute; inset: 0; z-index: 0;
-      background-image:
-        radial-gradient(circle, rgba(255,255,255,.70) 1px, transparent 1px),
-        radial-gradient(circle, rgba(200,168,255,.50) 1px, transparent 1px),
-        radial-gradient(circle, rgba(255,255,255,.35) 1px, transparent 1px);
-      background-size: 80px 80px, 53px 53px, 37px 37px;
-      background-position: 0 0, 26px 26px, 13px 13px;
-      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
-    }
-
-    /* Ambient glow blobs */
+    /* 히어로 하단 → 다크 페이드: 캔버스(z-index:0) 위, 콘텐츠(z-index:2) 아래 */
     #hero::after {
       content: '';
-      position: absolute; inset: 0; z-index: 0;
-      background:
-        radial-gradient(ellipse 45% 45% at 25% 35%, rgba(155,111,224,.22), transparent),
-        radial-gradient(ellipse 35% 35% at 75% 65%, rgba(240,160,196,.14), transparent),
-        radial-gradient(ellipse 30% 30% at 60% 20%, rgba(129,140,248,.1), transparent);
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 160px;
+      background: linear-gradient(to bottom, transparent 0%, rgba(12, 5, 32, .88) 100%);
       pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ── Hero Canvas: replaces CSS dot-star & ambient blobs ── */
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      display: block;
     }
 
     /* Hero dark-mode text overrides */
-    #hero .hero-title { color: rgba(255,255,255,.95); }
-    #hero .hero-sub   { color: rgba(200,175,240,.72); }
-    #hero .hero-badge {
-      background: rgba(155,111,224,.18);
-      border-color: rgba(155,111,224,.35);
-      color: rgba(210,180,255,.9);
+    #hero .hero-title {
+      color: rgba(255, 255, 255, .95);
     }
-    #hero .hero-stat       { color: rgba(200,175,240,.65); }
-    #hero .hero-stat strong { color: var(--accent2); }
 
-    .hero-content { position: relative; z-index: 2; max-width: 800px; }
+    #hero .hero-sub {
+      color: rgba(200, 175, 240, .72);
+    }
+
+    #hero .hero-badge {
+      background: rgba(155, 111, 224, .18);
+      border-color: rgba(155, 111, 224, .35);
+      color: rgba(210, 180, 255, .9);
+    }
+
+    #hero .hero-stat {
+      color: rgba(90, 20, 110, .82);
+    }
+
+    #hero .hero-stat strong {
+      color: rgba(170, 40, 110, .95);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
 
     .hero-badge {
-      display: inline-flex; align-items: center; gap: .45rem;
-      background: rgba(155,111,224,.1);
-      border: 1px solid rgba(155,111,224,.25);
-      border-radius: 100px; padding: .38rem 1.1rem;
-      font-size: .8rem; color: var(--accent);
-      margin: 0 auto 2rem; max-width: min(100%, 360px);
-      white-space: normal; word-break: keep-all; overflow-wrap: break-word;
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      background: rgba(155, 111, 224, .1);
+      border: 1px solid rgba(155, 111, 224, .25);
+      border-radius: 100px;
+      padding: .38rem 1.1rem;
+      font-size: .8rem;
+      color: var(--accent);
+      margin: 0 auto 2rem;
+      max-width: min(100%, 360px);
+      white-space: normal;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
+
     .hero-badge-dot {
-      width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
       animation: pulse 2s infinite;
     }
-    @keyframes pulse { 0%,100%{opacity:.4;transform:scale(1)} 50%{opacity:1;transform:scale(1.5)} }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: .4;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.5)
+      }
+    }
 
     .hero-title {
-      font-size: var(--text-display); font-weight: 800;
-      line-height: 1.12; margin-bottom: 1.4rem; letter-spacing: -.03em;
-      word-break: keep-all; overflow-wrap: break-word;
-    }
-    .hero-sub {
-      font-size: var(--text-h3); color: var(--muted); font-weight: 400;
-      max-width: 460px; margin: 0 auto 2.5rem; line-height: 1.75;
-      word-break: keep-all; overflow-wrap: break-word;
+      font-size: var(--text-display);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 1.4rem;
+      letter-spacing: -.03em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
-    .hero-btns { display: flex; gap: .85rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3.5rem; }
+    .hero-sub {
+      font-size: var(--text-h3);
+      color: var(--muted);
+      font-weight: 400;
+      max-width: 460px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.75;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: .85rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3.5rem;
+    }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), #7B4FD0);
-      color: #fff; border: none; border-radius: 12px;
-      padding: 1rem 2rem; font-size: 1rem; font-weight: 700;
-      font-family: inherit; cursor: pointer;
-      transition: all 160ms ease-out; min-height: 52px;
-      box-shadow: 0 4px 22px rgba(155,111,224,.32);
-      position: relative; overflow: hidden;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 160ms ease-out;
+      min-height: 52px;
+      box-shadow: 0 4px 22px rgba(155, 111, 224, .32);
+      position: relative;
+      overflow: hidden;
     }
+
     .btn-primary::after {
-      content: ''; position: absolute; inset: 0;
-      background: rgba(255,255,255,.12);
-      opacity: 0; transition: opacity .2s;
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, .12);
+      opacity: 0;
+      transition: opacity .2s;
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(155,111,224,.48); }
-    .btn-primary:hover::after { opacity: 1; }
-    .btn-primary:active { transform: translateY(0); box-shadow: 0 2px 10px rgba(155,111,224,.3); }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(155, 111, 224, .48);
+    }
+
+    .btn-primary:hover::after {
+      opacity: 1;
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 10px rgba(155, 111, 224, .3);
+    }
 
     .btn-ghost {
-      background: rgba(155,111,224,.08);
-      color: var(--accent); border: 1.5px solid var(--card-border);
-      border-radius: 12px; padding: 1rem 2rem; font-size: 1rem;
-      font-weight: 600; font-family: inherit; cursor: pointer;
-      transition: all 160ms ease-out; min-height: 52px;
+      background: rgba(155, 111, 224, .10);
+      color: var(--accent2);
+      border: 1.5px solid rgba(155, 111, 224, .30);
+      border-radius: 12px;
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 160ms ease-out;
+      min-height: 52px;
     }
-    .btn-ghost:hover { background: rgba(155,111,224,.14); border-color: var(--accent); }
+
+    .btn-ghost:hover {
+      background: rgba(155, 111, 224, .20);
+      border-color: var(--accent);
+    }
 
     /* Hero floating cards */
-    .hero-cards { display: flex; gap: clamp(1rem,3vw,1.75rem); justify-content: center; margin-bottom: 3rem; }
-    .hcard {
-      width: clamp(72px,13vw,100px); height: clamp(120px,22vw,168px);
-      border-radius: 14px; position: relative; overflow: hidden;
-      border: 1.5px solid rgba(255,255,255,.5);
-      box-shadow: 0 8px 28px rgba(155,111,224,.45), 0 0 32px rgba(155,111,224,.25), inset 0 1px 0 rgba(255,255,255,.2);
+    .hero-cards {
+      display: flex;
+      gap: clamp(1rem, 3vw, 1.75rem);
+      justify-content: center;
+      margin-bottom: 3rem;
     }
-    .hcard::before {
-      content: ''; position: absolute; inset: 7px;
-      border: 1px solid rgba(255,255,255,.4); border-radius: 8px;
-    }
-    .hcard-sym {
-      position: absolute; top: 50%; left: 50%;
-      transform: translate(-50%,-50%); font-size: clamp(1.4rem,3vw,2rem);
-    }
-    .hcard:nth-child(1){ background: linear-gradient(150deg,#D4B0FF,#B87FE8); animation: flt 4s ease-in-out infinite; }
-    .hcard:nth-child(2){ background: linear-gradient(150deg,#FFB8D8,#F08AAA); animation: flt 5s ease-in-out infinite; animation-delay: -1.5s; margin-top: 14px; }
-    .hcard:nth-child(3){ background: linear-gradient(150deg,#C8A8FF,#9B70E0); animation: flt 4.5s ease-in-out infinite; animation-delay: -.8s; }
-    @keyframes flt { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
 
-    .hero-stats { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
-    .hero-stat { font-size: .85rem; color: var(--muted); display: flex; align-items: center; gap: .4rem; word-break: keep-all; overflow-wrap: break-word; }
-    .hero-stat strong { color: var(--accent); }
+    .hcard {
+      width: clamp(72px, 13vw, 100px);
+      height: clamp(120px, 22vw, 168px);
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, .5);
+      box-shadow: 0 8px 28px rgba(155, 111, 224, .45), 0 0 32px rgba(155, 111, 224, .25), inset 0 1px 0 rgba(255, 255, 255, .2);
+    }
+
+    .hcard::before {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(255, 255, 255, .4);
+      border-radius: 8px;
+    }
+
+    .hcard-sym {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+    }
+
+    .hcard:nth-child(1) {
+      background: linear-gradient(150deg, #D4B0FF, #B87FE8);
+      animation: flt 4s ease-in-out infinite;
+    }
+
+    .hcard:nth-child(2) {
+      background: linear-gradient(150deg, #FFB8D8, #F08AAA);
+      animation: flt 5s ease-in-out infinite;
+      animation-delay: -1.5s;
+      margin-top: 14px;
+    }
+
+    .hcard:nth-child(3) {
+      background: linear-gradient(150deg, #C8A8FF, #9B70E0);
+      animation: flt 4.5s ease-in-out infinite;
+      animation-delay: -.8s;
+    }
+
+    @keyframes flt {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-10px)
+      }
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      font-size: .85rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .hero-stat strong {
+      color: var(--accent);
+    }
 
     /* ─── SECTION COMMON ─── */
-    .section-white { background: #ffffff; }
-    .section-tinted { background: var(--bg); }
+    .section-white {
+      background: linear-gradient(180deg, #0C0520 0%, #120338 100%);
+    }
+
+    .section-tinted {
+      background: linear-gradient(180deg, #0A031A 0%, #160840 100%);
+    }
 
     /* ─── PROBLEM ─── */
     .pain-grid {
-      display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
-      gap: 1.1rem; text-align: left;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.1rem;
+      text-align: left;
     }
+
     .pain-card {
-      background: #fff; border: 1px solid var(--card-border);
-      border-radius: 20px; padding: 1.75rem;
-      box-shadow: 0 2px 14px var(--shadow);
-      transition: transform 220ms ease-out, box-shadow 220ms ease-out, border-color 220ms;
+      background: linear-gradient(135deg, rgba(155, 111, 224, .10) 0%, rgba(30, 10, 72, .85) 100%);
+      border: 1px solid rgba(155, 111, 224, .28);
+      border-radius: var(--radius-card);
+      padding: 1.5rem;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .04);
+      backdrop-filter: blur(12px);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
       cursor: default;
     }
+
     .pain-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 14px 36px rgba(155,111,224,.18);
-      border-color: rgba(155,111,224,.35);
+      border-color: rgba(155, 111, 224, .55);
+      box-shadow: 0 0 24px rgba(155, 111, 224, .18), 0 16px 40px rgba(0, 0, 0, .45);
     }
+
     .pain-icon {
-      width: 44px; height: 44px; border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.3rem; margin-bottom: .85rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: .85rem;
     }
-    .pi-1 { background: rgba(155,111,224,.1); }
-    .pi-2 { background: rgba(240,160,196,.12); }
-    .pi-3 { background: rgba(200,168,75,.1); }
-    .pain-title { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; display: block; line-height: 1.5; }
-    .pain-desc { font-size: .88rem; color: var(--muted); line-height: 1.75; margin: 0; }
+
+    .pi-1 {
+      background: rgba(155, 111, 224, .18);
+      box-shadow: 0 0 14px rgba(155, 111, 224, .30);
+    }
+
+    .pi-2 {
+      background: rgba(240, 100, 160, .18);
+      box-shadow: 0 0 14px rgba(240, 100, 160, .28);
+    }
+
+    .pi-3 {
+      background: rgba(200, 168, 75, .18);
+      box-shadow: 0 0 14px rgba(200, 168, 75, .25);
+    }
+
+    .pain-title {
+      font-size: var(--text-body);
+      font-weight: 700;
+      margin-bottom: .5rem;
+      display: block;
+      line-height: 1.5;
+    }
+
+    .pain-desc {
+      font-size: var(--text-body);
+      color: var(--muted);
+      line-height: 1.75;
+      margin: 0;
+    }
 
     /* ─── HOW IT WORKS ─── */
-    .steps-wrap { position: relative; }
-    .steps {
-      display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-      gap: 2.5rem; position: relative; z-index: 1;
+    .steps-wrap {
+      position: relative;
     }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
     @media (min-width: 768px) {
       .steps-wrap::before {
         content: '';
         position: absolute;
-        top: 28px; left: 18%; right: 18%; height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(155,111,224,.22) 30%, rgba(155,111,224,.22) 70%, transparent);
+        top: 28px;
+        left: 18%;
+        right: 18%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(155, 111, 224, .45) 25%, rgba(208, 64, 112, .35) 50%, rgba(155, 111, 224, .45) 75%, transparent);
         z-index: 0;
       }
     }
-    .step { text-align: center; }
+
+    .step {
+      text-align: center;
+    }
+
     .step-num {
-      width: 56px; height: 56px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem; font-weight: 800; margin: 0 auto 1.2rem;
-      color: var(--accent);
-      background: rgba(155,111,224,.1);
-      border: 1.5px solid rgba(155,111,224,.22);
-      position: relative; z-index: 1;
-      transition: background .2s, border-color .2s, box-shadow .2s;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin: 0 auto 1rem;
+      color: var(--accent2);
+      background: rgba(155, 111, 224, .15);
+      border: 1.5px solid rgba(155, 111, 224, .35);
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 0 0 4px rgba(155, 111, 224, .06), 0 0 20px rgba(155, 111, 224, .20);
+      transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
     }
+
     .step:hover .step-num {
-      background: rgba(155,111,224,.18);
+      background: rgba(155, 111, 224, .25);
       border-color: var(--accent);
-      box-shadow: 0 0 0 6px rgba(155,111,224,.08);
+      box-shadow: 0 0 0 6px rgba(155, 111, 224, .10), 0 0 32px rgba(155, 111, 224, .35);
     }
-    .step-title { font-size: 1.05rem; font-weight: 700; margin-bottom: .5rem; display: block; }
-    .step-desc  { font-size: .88rem; color: var(--muted); line-height: 1.75; }
+
+    .step-title {
+      font-size: var(--text-body);
+      font-weight: 700;
+      margin-bottom: .5rem;
+      display: block;
+    }
+
+    .step-desc {
+      font-size: var(--text-body);
+      color: var(--muted);
+      line-height: 1.75;
+    }
 
     /* ─── TAROT SECTION (DARK) ─── */
     #tarot-section {
-      background: linear-gradient(160deg, #0C0520 0%, #160834 50%, #0A0318 100%);
-      position: relative; overflow: hidden;
+      background: linear-gradient(160deg, #150438 0%, #280864 50%, #150438 100%);
+      position: relative;
+      overflow: hidden;
     }
 
     /* CSS star field — purposeful: mystical atmosphere */
     #tarot-section::before {
       content: '';
-      position: absolute; inset: 0; z-index: 0;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
       background-image:
-        radial-gradient(circle, rgba(255,255,255,.65) 1px, transparent 1px),
-        radial-gradient(circle, rgba(200,168,255,.45) 1px, transparent 1px),
-        radial-gradient(circle, rgba(255,255,255,.3) 1px, transparent 1px);
-      background-size: 80px 80px, 53px 53px, 37px 37px;
-      background-position: 0 0, 26px 26px, 13px 13px;
+        radial-gradient(circle, rgba(255, 255, 255, .65) 1px, transparent 1px),
+        radial-gradient(circle, rgba(220, 168, 255, .50) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255, 200, 225, .35) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255, 255, 255, .28) 1px, transparent 1px);
+      background-size: 80px 80px, 53px 53px, 41px 41px, 37px 37px;
+      background-position: 0 0, 26px 26px, 7px 38px, 13px 13px;
       mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
       -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
     }
@@ -363,20 +704,37 @@
     /* Ambient glow blobs */
     #tarot-section::after {
       content: '';
-      position: absolute; inset: 0; z-index: 0;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
       background:
-        radial-gradient(ellipse 40% 40% at 20% 30%, rgba(155,111,224,.14), transparent),
-        radial-gradient(ellipse 40% 40% at 80% 70%, rgba(240,160,196,.1), transparent);
+        radial-gradient(ellipse 45% 45% at 15% 25%, rgba(74, 16, 144, .22), transparent),
+        radial-gradient(ellipse 40% 40% at 85% 75%, rgba(155, 40, 130, .18), transparent),
+        radial-gradient(ellipse 30% 30% at 50% 10%, rgba(208, 64, 112, .12), transparent);
       pointer-events: none;
     }
 
-    .tarot-inner { position: relative; z-index: 1; }
+    .tarot-inner {
+      position: relative;
+      z-index: 1;
+    }
 
     /* dark text overrides */
-    #tarot-section .section-label { color: var(--accent2); }
-    #tarot-section .section-title { color: var(--dark-text); }
-    #tarot-section .section-sub { color: var(--dark-muted); }
-    #tarot-section .tarot-prompt { color: var(--dark-muted); }
+    #tarot-section .section-label {
+      color: var(--accent2);
+    }
+
+    #tarot-section .section-title {
+      color: var(--dark-text);
+    }
+
+    #tarot-section .section-sub {
+      color: var(--dark-muted);
+    }
+
+    #tarot-section .tarot-prompt {
+      color: var(--dark-muted);
+    }
 
     .tarot-area {
       position: relative;
@@ -392,10 +750,10 @@
       top: clamp(10px, 2vw, 20px);
       width: clamp(58px, 9.5vw, 80px);
       height: clamp(97px, 16vw, 134px);
-      border-radius: 11px;
-      border: 1.5px solid rgba(200,168,255,.5);
-      background: linear-gradient(155deg,#E8D4FF,#D4B0F8,#F0C0E0);
-      box-shadow: 0 6px 20px rgba(155,111,224,.25);
+      border-radius: var(--radius-btn);
+      border: 1.5px solid rgba(200, 168, 255, .5);
+      background: linear-gradient(155deg, #EDD8FF, #D4A4F8, #F4AAD4);
+      box-shadow: 0 6px 20px rgba(155, 111, 224, .28);
       cursor: pointer;
       overflow: hidden;
       will-change: transform;
@@ -403,41 +761,77 @@
       transition: transform .5s ease-out, box-shadow .2s ease;
       transition-delay: calc(var(--i, 0) * 20ms), 0ms;
     }
+
     .deck-card.stacked {
       transform: translate3d(0, 0, 0) rotate(0deg) !important;
       box-shadow: none !important;
       transition: none !important;
       transition-delay: 0ms !important;
-      pointer-events: none; /* prevent clicks before spread completes */
+      pointer-events: none;
+      /* prevent clicks before spread completes */
     }
+
     .deck-card.animating {
-      pointer-events: none; /* JS lock: block clicks for full spread window */
+      pointer-events: none;
+      /* JS lock: block clicks for full spread window */
     }
+
     .deck-card .dc-deco {
-      position: absolute; inset: 0;
+      position: absolute;
+      inset: 0;
       background-image:
-        repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0,rgba(255,255,255,.12) 1px,transparent 1px,transparent 12px),
-        repeating-linear-gradient(-45deg,rgba(255,255,255,.12) 0,rgba(255,255,255,.12) 1px,transparent 1px,transparent 12px);
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, .12) 0, rgba(255, 255, 255, .12) 1px, transparent 1px, transparent 12px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, .12) 0, rgba(255, 255, 255, .12) 1px, transparent 1px, transparent 12px);
     }
-    .deck-card .dc-frame { position: absolute; inset: 7px; border: 1px solid rgba(200,168,255,.4); border-radius: 7px; pointer-events: none; }
-    .deck-card .dc-star { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 1.3rem; filter: drop-shadow(0 0 6px rgba(155,111,224,.55)); user-select: none; }
-    @media(hover:hover){
+
+    .deck-card .dc-frame {
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(200, 168, 255, .4);
+      border-radius: 7px;
+      pointer-events: none;
+    }
+
+    .deck-card .dc-star {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.3rem;
+      filter: drop-shadow(0 0 6px rgba(155, 111, 224, .55));
+      user-select: none;
+    }
+
+    @media(hover:hover) {
       .deck-card:not(.selected):hover {
         transform: translate3d(var(--tx, 0px), calc(var(--ty, 0px) - 14px), 0) rotate(var(--rot, 0deg)) scale(1.05);
-        box-shadow: 0 18px 40px rgba(155,111,224,.5);
+        box-shadow: 0 18px 40px rgba(155, 111, 224, .42), 0 6px 18px rgba(208, 64, 112, .22);
         z-index: 50 !important;
       }
     }
+
     .deck-card.selected {
       transform: translate3d(var(--tx, 0px), calc(var(--ty, 0px) - 20px), 0) rotate(var(--rot, 0deg)) scale(1.05);
-      box-shadow: 0 0 20px var(--accent), 0 0 0 2px #C084FC, 0 0 40px 10px rgba(155,111,224,.55), 0 12px 30px rgba(155,111,224,.4);
+      box-shadow: 0 0 20px var(--accent), 0 0 0 2px #C084FC, 0 0 40px 10px rgba(155, 111, 224, .55), 0 12px 30px rgba(155, 111, 224, .4);
       z-index: 50 !important;
     }
+
     @keyframes card-reject {
-      0%,100% { filter: brightness(1); }
-      30%      { filter: brightness(.55) sepia(.4) hue-rotate(-20deg); }
-      60%      { filter: brightness(.7); }
+
+      0%,
+      100% {
+        filter: brightness(1);
+      }
+
+      30% {
+        filter: brightness(.55) sepia(.4) hue-rotate(-20deg);
+      }
+
+      60% {
+        filter: brightness(.7);
+      }
     }
+
     .deck-card.reject {
       animation: card-reject .38s ease-out;
       pointer-events: none;
@@ -445,984 +839,1993 @@
 
     /* ── Selection Sticky Bar ── */
     #selection-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 300;
-      background: rgba(12,5,32,.93);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 300;
+      background: rgba(12, 5, 32, .93);
       backdrop-filter: blur(22px);
-      border-top: 1px solid rgba(155,111,224,.28);
-      padding: .85rem clamp(1.25rem,5vw,2rem);
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      border-top: 1px solid rgba(155, 111, 224, .28);
+      padding: .85rem clamp(1.25rem, 5vw, 2rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
       transform: translateY(100%);
-      transition: transform .38s cubic-bezier(.16,1,.3,1);
+      transition: transform .38s cubic-bezier(.16, 1, .3, 1);
     }
-    #selection-bar.visible { transform: none; }
-    .sel-bar-text { color: rgba(200,175,240,.85); font-size: .9rem; font-weight: 600; }
-    .sel-bar-count { color: #D4A6F0; }
+
+    #selection-bar.visible {
+      transform: none;
+    }
+
+    .sel-bar-text {
+      color: rgba(200, 175, 240, .85);
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    .sel-bar-count {
+      color: #D4A6F0;
+    }
+
     .sel-bar-btn {
       background: linear-gradient(135deg, var(--accent), #7B4FD0);
-      color: #fff; border: none; border-radius: 10px;
-      padding: .6rem 1.4rem; font-size: .88rem; font-weight: 700;
-      font-family: inherit; cursor: pointer; white-space: nowrap;
-      opacity: .3; pointer-events: none;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: .6rem 1.4rem;
+      font-size: .88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      opacity: .3;
+      pointer-events: none;
       transition: opacity .2s, transform .15s, box-shadow .15s;
-      box-shadow: 0 2px 12px rgba(155,111,224,.2);
+      box-shadow: 0 2px 12px rgba(155, 111, 224, .2);
     }
-    .sel-bar-btn.active { opacity: 1; pointer-events: auto; }
-    .sel-bar-btn.active:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(155,111,224,.5); }
-    .sel-bar-btn.active:active { transform: none; }
+
+    .sel-bar-btn.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sel-bar-btn.active:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(155, 111, 224, .5);
+    }
+
+    .sel-bar-btn.active:active {
+      transform: none;
+    }
 
     /* ── 3D flip ── */
-    .t-wrap { perspective: 1100px; }
+    .t-wrap {
+      perspective: 1100px;
+    }
+
     .t-card {
-      width: clamp(100px,18vw,136px); height: clamp(168px,30vw,228px);
-      position: relative; transform-style: preserve-3d; cursor: pointer;
-      transition: transform .65s cubic-bezier(.16,1,.3,1);
+      width: clamp(100px, 18vw, 136px);
+      height: clamp(168px, 30vw, 228px);
+      position: relative;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      transition: transform .65s cubic-bezier(.16, 1, .3, 1);
       will-change: transform;
     }
-    @media (hover:hover){
-      .t-card:not(.flipped):hover { transform: translateY(-14px) rotateY(6deg); }
-    }
-    .t-card.flipped { transform: rotateY(180deg); }
 
-    .t-front, .t-back {
-      position: absolute; inset: 0; border-radius: 16px;
-      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    @media (hover:hover) {
+      .t-card:not(.flipped):hover {
+        transform: translateY(-14px) rotateY(6deg);
+      }
     }
+
+    .t-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .t-front,
+    .t-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
     /* BACK */
     .t-back {
       overflow: hidden;
-      border: 2px solid rgba(200,168,255,.5);
-      background: linear-gradient(155deg,#E8D4FF,#D4B0F8,#F0C0E0);
-      box-shadow: 0 8px 28px rgba(155,111,224,.3);
+      border: 1.5px solid rgba(200, 168, 255, .5);
+      background: linear-gradient(155deg, #EDD8FF, #D4A4F8, #F4AAD4);
+      box-shadow: 0 8px 28px rgba(155, 111, 224, .32);
     }
+
     .t-back-deco {
-      position: absolute; inset: 0;
+      position: absolute;
+      inset: 0;
       background-image:
-        repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0,rgba(255,255,255,.12) 1px,transparent 1px,transparent 12px),
-        repeating-linear-gradient(-45deg,rgba(255,255,255,.12) 0,rgba(255,255,255,.12) 1px,transparent 1px,transparent 12px);
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, .12) 0, rgba(255, 255, 255, .12) 1px, transparent 1px, transparent 12px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, .12) 0, rgba(255, 255, 255, .12) 1px, transparent 1px, transparent 12px);
     }
+
     .t-back-center {
-      position: absolute; inset: 0; display: flex;
-      flex-direction: column; align-items: center; justify-content: center; gap: .4rem; z-index: 2;
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .4rem;
+      z-index: 2;
     }
-    .t-back-star { font-size: clamp(1.8rem,4vw,2.8rem); filter: drop-shadow(0 0 10px rgba(155,111,224,.6)); }
-    .t-back-brand { font-size: clamp(.6rem,1.3vw,.76rem); font-weight: 700; letter-spacing: .1em; color: rgba(80,40,140,.6); }
-    .t-back-frame { position: absolute; inset: 10px; border: 1px solid rgba(200,168,255,.4); border-radius: 9px; }
+
+    .t-back-star {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      filter: drop-shadow(0 0 10px rgba(155, 111, 224, .6));
+    }
+
+    .t-back-brand {
+      font-size: clamp(.6rem, 1.3vw, .76rem);
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: rgba(80, 40, 140, .6);
+    }
+
+    .t-back-frame {
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(200, 168, 255, .4);
+      border-radius: 9px;
+    }
 
     /* FRONT */
     .t-front {
       transform: rotateY(180deg);
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      padding: 1.2rem 1rem; text-align: center;
-      border: 2px solid rgba(255,255,255,.6);
-      box-shadow: 0 8px 36px rgba(155,111,224,.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem 1rem;
+      text-align: center;
+      border: 1.5px solid rgba(255, 255, 255, .6);
+      box-shadow: 0 8px 36px rgba(155, 111, 224, .35);
       overflow: hidden;
     }
+
     /* Shimmer sweep on flip reveal */
     .t-front::after {
       content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%);
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%);
       transform: translateX(-120%) skewX(-20deg);
       border-radius: 16px;
       pointer-events: none;
     }
+
     .t-card.flipped .t-front::after {
       animation: card-shimmer .75s .65s ease-in-out forwards;
     }
+
     @keyframes card-shimmer {
-      from { transform: translateX(-120%) skewX(-20deg); }
-      to   { transform: translateX(220%) skewX(-20deg); }
+      from {
+        transform: translateX(-120%) skewX(-20deg);
+      }
+
+      to {
+        transform: translateX(220%) skewX(-20deg);
+      }
     }
 
-    .tc-g1 { background: linear-gradient(155deg,#E0CCFF,#C4A0F0); }
-    .tc-g2 { background: linear-gradient(155deg,#FFD4E8,#F0A0C4); }
-    .tc-g3 { background: linear-gradient(155deg,#D4EEFF,#A0C4F0); }
-    .tc-g4 { background: linear-gradient(155deg,#FFE8CC,#F0C890); }
-    .tc-g5 { background: linear-gradient(155deg,#E8D4FF,#D0A8F8); }
+    .tc-g1 {
+      background: linear-gradient(155deg, #E0CCFF, #C4A0F0);
+    }
 
-    .t-sym { font-size: clamp(2rem,5vw,3rem); margin-bottom: .4rem; }
-    .t-arcana { font-size: clamp(.6rem,1.3vw,.7rem); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(80,40,140,.5); }
-    .t-name { font-size: clamp(.8rem,1.8vw,.92rem); font-weight: 700; margin: .35rem 0 .4rem; color: #2D1B5E; line-height: 1.3; word-break: keep-all; overflow-wrap: break-word; }
-    .t-hint { font-size: clamp(.62rem,1.3vw,.73rem); color: rgba(80,40,140,.65); line-height: 1.55; word-break: keep-all; overflow-wrap: break-word; }
+    .tc-g2 {
+      background: linear-gradient(155deg, #FFD4E8, #F0A0C4);
+    }
+
+    .tc-g3 {
+      background: linear-gradient(155deg, #F0D4FF, #C898F0);
+    }
+
+    .tc-g4 {
+      background: linear-gradient(155deg, #FFE8CC, #F0C890);
+    }
+
+    .tc-g5 {
+      background: linear-gradient(155deg, #E8D4FF, #D0A8F8);
+    }
+
+    .t-sym {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: .4rem;
+    }
+
+    .t-arcana {
+      font-size: clamp(.6rem, 1.3vw, .7rem);
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(80, 40, 140, .5);
+    }
+
+    .t-name {
+      font-size: clamp(0.82rem, 2vw, 0.95rem);
+      font-weight: 700;
+      margin: .35rem 0 .4rem;
+      color: #2D1B5E;
+      line-height: 1.3;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .t-hint {
+      font-size: clamp(.62rem, 1.3vw, .73rem);
+      color: rgba(80, 40, 140, .65);
+      line-height: 1.55;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
 
     .tarot-prompt {
-      text-align: center; color: var(--muted); font-size: .9rem;
-      margin-top: 1.6rem; transition: opacity .4s;
+      text-align: center;
+      color: var(--muted);
+      font-size: .9rem;
+      margin-top: 1.6rem;
+      transition: opacity .4s;
     }
 
     /* ── Result card ── */
     .tarot-result {
-      display: none; margin: 2.5rem auto 0; max-width: 560px;
-      padding: clamp(1.75rem,5vw,2.5rem);
-      background: rgba(255,255,255,.97);
-      border-radius: 24px; text-align: center;
-      box-shadow: 0 0 0 1.5px rgba(155,111,224,.25), 0 24px 72px rgba(0,0,0,.35);
-      backdrop-filter: blur(16px); position: relative; overflow: hidden;
+      display: none;
+      margin: 2.5rem auto 0;
+      max-width: 560px;
+      padding: clamp(1.75rem, 5vw, 2.5rem);
+      background: rgba(22, 8, 52, .96);
+      border: 1px solid rgba(155, 111, 224, .35);
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 0 0 1.5px rgba(155, 111, 224, .15), 0 24px 72px rgba(0, 0, 0, .50), 0 0 40px rgba(155, 111, 224, .12);
+      backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
     }
+
     .tarot-result::before {
       content: '';
-      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
       background: linear-gradient(90deg, var(--accent), var(--accent3), var(--accent4));
     }
+
     .tarot-result.show {
       display: block;
-      animation: resultReveal .6s cubic-bezier(.16,1,.3,1) both;
+      animation: resultReveal .6s cubic-bezier(.16, 1, .3, 1) both;
     }
+
     @keyframes resultReveal {
-      from { opacity:0; transform: translateY(32px) scale(.96); }
-      to   { opacity:1; transform: none; }
+      from {
+        opacity: 0;
+        transform: translateY(32px) scale(.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
 
     /* Confetti particles on reveal */
     .particle {
-      position: absolute; border-radius: 50%;
-      pointer-events: none; animation: particle-float 1.2s ease-out forwards;
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: particle-float 1.2s ease-out forwards;
     }
+
     @keyframes particle-float {
-      0%   { opacity: .9; transform: translateY(0) scale(1); }
-      100% { opacity: 0;  transform: translateY(-80px) scale(.2); }
+      0% {
+        opacity: .9;
+        transform: translateY(0) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-80px) scale(.2);
+      }
     }
 
     .res-tag {
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: .68rem; font-weight: 700; letter-spacing: .15em;
-      text-transform: uppercase; padding: .28rem .9rem; border-radius: 999px;
-      margin: 0 auto 1.1rem; max-width: min(100%, 360px);
-      background: linear-gradient(135deg,rgba(155,111,224,.1),rgba(240,160,196,.08));
-      border: 1px solid rgba(155,111,224,.22); color: var(--accent);
-      white-space: normal; word-break: keep-all; overflow-wrap: break-word;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: .28rem .9rem;
+      border-radius: 999px;
+      margin: 0 auto 1.1rem;
+      max-width: min(100%, 360px);
+      background: linear-gradient(135deg, rgba(155, 111, 224, .1), rgba(240, 160, 196, .08));
+      border: 1px solid rgba(155, 111, 224, .22);
+      color: var(--accent);
+      white-space: normal;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
-    .res-sym { font-size: 3.5rem; margin-bottom: .55rem; display: block; animation: floatSym 3.2s ease-in-out infinite; }
-    @keyframes floatSym { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
-    .res-title { font-size: 1.45rem; font-weight: 800; margin-bottom: .5rem; color: var(--text); letter-spacing: -.02em; word-break: keep-all; overflow-wrap: break-word; }
-    .res-divider { width: 36px; height: 2px; margin: .4rem auto 1.1rem; border-radius: 999px; background: linear-gradient(90deg,rgba(155,111,224,.45),rgba(240,160,196,.55)); }
-    .res-desc { color: var(--muted); line-height: 1.9; margin-bottom: 1.5rem; font-size: .95rem; word-break: keep-all; overflow-wrap: break-word; }
+
+    .res-sym {
+      font-size: 3.5rem;
+      margin-bottom: .55rem;
+      display: block;
+      animation: floatSym 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floatSym {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-8px)
+      }
+    }
+
+    .res-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: .5rem;
+      color: rgba(255, 255, 255, .92);
+      letter-spacing: -.02em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .res-divider {
+      width: 36px;
+      height: 2px;
+      margin: .4rem auto 1.1rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(155, 111, 224, .45), rgba(240, 160, 196, .55));
+    }
+
+    .res-desc {
+      color: rgba(200, 175, 240, .72);
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+      font-size: .95rem;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
     .res-tease {
-      background: linear-gradient(135deg,#3A2070,#5530A8);
-      border-radius: 14px; padding: 1rem 1.25rem; font-size: .88rem;
-      color: rgba(255,255,255,.92); margin-bottom: 1.75rem; line-height: 1.72;
-      word-break: keep-all; overflow-wrap: break-word;
+      background: linear-gradient(135deg, #250660, #5A14A8);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      font-size: .88rem;
+      color: rgba(255, 255, 255, .92);
+      margin-bottom: 1.75rem;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
-    .res-actions { display: flex; flex-direction: column; gap: .75rem; align-items: center; }
+
+    .res-actions {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      align-items: center;
+    }
 
     .btn-reset {
-      background: transparent; border: 1.5px solid rgba(155,111,224,.25);
-      color: var(--muted); border-radius: 10px; padding: .65rem 1.4rem;
-      font-size: .85rem; font-family: inherit; cursor: pointer;
+      background: transparent;
+      border: 1.5px solid rgba(155, 111, 224, .30);
+      color: rgba(200, 175, 240, .62);
+      border-radius: 10px;
+      padding: .65rem 1.4rem;
+      font-size: .85rem;
+      font-family: inherit;
+      cursor: pointer;
       transition: border-color 180ms, color 180ms, background 180ms;
     }
-    .btn-reset:hover { border-color: var(--accent); color: var(--accent); background: rgba(155,111,224,.05); }
+
+    .btn-reset:hover {
+      border-color: var(--accent);
+      color: var(--accent2);
+      background: rgba(155, 111, 224, .10);
+    }
 
     .btn-save {
-      background: transparent; border: 1.5px solid rgba(155,111,224,.25);
-      color: var(--muted); border-radius: 10px; padding: .65rem 1.4rem;
-      font-size: .85rem; font-family: inherit; cursor: pointer;
-      display: flex; align-items: center; gap: .4rem;
+      background: transparent;
+      border: 1.5px solid rgba(155, 111, 224, .30);
+      color: rgba(200, 175, 240, .62);
+      border-radius: 10px;
+      padding: .65rem 1.4rem;
+      font-size: .85rem;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
       transition: border-color 180ms, color 180ms, background 180ms;
     }
-    .btn-save:hover { border-color: var(--gold); color: var(--gold); background: rgba(200,168,75,.05); }
+
+    .btn-save:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(200, 168, 75, .05);
+    }
 
     .btn-kakao {
-      background: #FEE500; border: none; border-radius: 10px; padding: .65rem 1.4rem;
-      font-size: .85rem; font-family: inherit; cursor: pointer;
-      color: #191919; font-weight: 600;
-      display: flex; align-items: center; gap: .4rem;
+      background: #FEE500;
+      border: none;
+      border-radius: 10px;
+      padding: .65rem 1.4rem;
+      font-size: .85rem;
+      font-family: inherit;
+      cursor: pointer;
+      color: #191919;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
       transition: filter 180ms, transform 100ms;
     }
-    .btn-kakao:hover { filter: brightness(.93); }
-    .btn-kakao:active { transform: scale(.97); }
+
+    .btn-kakao:hover {
+      filter: brightness(.93);
+    }
+
+    .btn-kakao:active {
+      transform: scale(.97);
+    }
 
     /* ─── SOCIAL PROOF ─── */
     .reviews-grid {
-      display: grid; grid-template-columns: repeat(auto-fit,minmax(265px,1fr));
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
       gap: 1.15rem;
     }
+
     .review-card {
-      background: #fff; border: 1px solid var(--card-border);
-      border-radius: 20px; padding: 1.75rem;
-      box-shadow: 0 2px 14px var(--shadow);
-      transition: transform 220ms, box-shadow 220ms, border-color 220ms;
+      background: linear-gradient(135deg, rgba(155, 111, 224, .10) 0%, rgba(22, 8, 52, .90) 100%);
+      border: 1px solid rgba(155, 111, 224, .25);
+      border-radius: var(--radius-card);
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .04);
+      backdrop-filter: blur(10px);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
     }
+
     .review-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 32px rgba(155,111,224,.18);
-      border-color: rgba(155,111,224,.3);
+      border-color: rgba(155, 111, 224, .48);
+      box-shadow: 0 0 20px rgba(155, 111, 224, .15), 0 12px 36px rgba(0, 0, 0, .40);
     }
-    .r-stars { color: var(--gold); font-size: .88rem; margin-bottom: .75rem; letter-spacing: .04em; }
-    .r-text { font-size: .9rem; line-height: 1.82; margin-bottom: 1.25rem; color: rgba(45,27,94,.8); word-break: keep-all; overflow-wrap: break-word; }
-    .r-author { display: flex; align-items: center; gap: .7rem; }
+
+    .r-stars {
+      color: var(--gold);
+      font-size: .88rem;
+      margin-bottom: .75rem;
+      letter-spacing: .04em;
+    }
+
+    .r-text {
+      font-size: var(--text-body);
+      line-height: 1.82;
+      margin-bottom: 1.25rem;
+      color: rgba(220, 205, 255, .82);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .r-author {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+    }
+
     .r-av {
-      width: 36px; height: 36px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: .78rem; font-weight: 700; flex-shrink: 0; color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      color: #fff;
     }
-    .av-a { background: linear-gradient(135deg,var(--accent),#7B4FD0); }
-    .av-b { background: linear-gradient(135deg,var(--accent3),#D06890); }
-    .av-c { background: linear-gradient(135deg,#A0C4F0,#5890D0); }
-    .av-d { background: linear-gradient(135deg,var(--accent4),#D08840); }
-    .r-name { font-size: .86rem; font-weight: 700; word-break: keep-all; overflow-wrap: break-word; }
-    .r-meta { font-size: .78rem; color: var(--muted); word-break: keep-all; overflow-wrap: break-word; }
+
+    .av-a {
+      background: linear-gradient(135deg, var(--accent), #7B4FD0);
+    }
+
+    .av-b {
+      background: linear-gradient(135deg, var(--accent3), #D06890);
+    }
+
+    .av-c {
+      background: linear-gradient(135deg, #A0C4F0, #5890D0);
+    }
+
+    .av-d {
+      background: linear-gradient(135deg, var(--accent4), #D08840);
+    }
+
+    .r-name {
+      font-size: .88rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, .92);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .r-meta {
+      font-size: .78rem;
+      color: var(--muted);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
 
     /* Stats */
     .stat-bar {
-      display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
-      margin-top: 3.5rem; padding-top: 3rem; border-top: 1px solid var(--border);
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 3.5rem;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(155, 111, 224, .22);
     }
-    .stat-item { text-align: center; }
-    .stat-num { font-size: 2.3rem; font-weight: 800; letter-spacing: -.03em; }
-    .stat-label { font-size: .82rem; color: var(--muted); margin-top: .25rem; word-break: keep-all; overflow-wrap: break-word; }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: var(--text-h2);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      filter: drop-shadow(0 0 16px rgba(155, 111, 224, .55));
+    }
+
+    .stat-label {
+      font-size: .85rem;
+      color: var(--muted);
+      margin-top: .25rem;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
 
     /* ─── CTA ─── */
     #cta-section {
-      background: linear-gradient(160deg, #EDE0FF 0%, #F7E8FF 40%, #FFE8F5 100%);
-      position: relative; overflow: hidden;
+      background: linear-gradient(160deg, #1A0840 0%, #2E0868 35%, #4A1090 65%, #7A1878 100%);
+      position: relative;
+      overflow: hidden;
     }
+
+    #cta-section::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(240, 100, 160, .18) 0%, transparent 70%);
+      top: 20%;
+      right: 10%;
+      pointer-events: none;
+    }
+
     .cta-orb {
-      position: absolute; width: 600px; height: 600px; border-radius: 50%;
-      background: radial-gradient(ellipse,rgba(155,111,224,.12),transparent 70%);
-      left: 50%; top: 50%; transform: translate(-50%,-50%); pointer-events: none;
+      position: absolute;
+      width: 800px;
+      height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(155, 111, 224, .28) 0%, rgba(208, 64, 112, .14) 40%, transparent 70%);
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
     }
+
     .cta-box {
-      position: relative; max-width: 760px; margin: 0 auto; text-align: center;
-      background: rgba(255,255,255,.72);
-      border: 1.5px solid rgba(155,111,224,.2); border-radius: 28px;
-      padding: clamp(3rem,8vw,5rem) clamp(1.5rem,5vw,4rem);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 20px 60px rgba(155,111,224,.14);
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+      background: rgba(30, 12, 60, .75);
+      border: 1.5px solid rgba(155, 111, 224, .35);
+      border-radius: var(--radius-section);
+      padding: clamp(3rem, 8vw, 5rem) clamp(1.5rem, 5vw, 4rem);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 0 0 1px rgba(155, 111, 224, .10), 0 0 60px rgba(155, 111, 224, .18), 0 24px 72px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06);
     }
-    .cta-title { font-size: var(--text-h2); font-weight: 800; margin-bottom: 1rem; line-height: 1.25; letter-spacing: -.02em; word-break: keep-all; overflow-wrap: break-word; }
-    .cta-sub { color: var(--muted); max-width: 440px; margin: 0 auto 2.5rem; font-size: var(--text-body); line-height: 1.8; word-break: keep-all; overflow-wrap: break-word; }
-    .cta-form { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.75rem; }
+
+    .cta-title {
+      font-size: var(--text-h2);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.25;
+      letter-spacing: -.02em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      color: rgba(255, 255, 255, .95);
+    }
+
+    .cta-sub {
+      color: rgba(200, 175, 240, .72);
+      max-width: 440px;
+      margin: 0 auto 2.5rem;
+      font-size: var(--text-body);
+      line-height: 1.8;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .cta-form {
+      display: flex;
+      gap: .75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+    }
+
     .cta-input {
-      background: rgba(255,255,255,.9); border: 1.5px solid var(--card-border);
-      border-radius: 12px; padding: .85rem 1.2rem; color: var(--text);
-      font-size: .95rem; font-family: inherit;
-      min-width: min(220px, 100%); /* ✅ Fix: mobile overflow */
-      min-height: 52px; outline: none; transition: border .15s; flex: 1; max-width: 290px;
+      background: rgba(255, 255, 255, .06);
+      border: 1.5px solid rgba(155, 111, 224, .30);
+      border-radius: var(--radius-btn);
+      padding: 1rem 1.25rem;
+      color: rgba(255, 255, 255, .92);
+      font-size: var(--text-body);
+      font-family: inherit;
+      min-width: min(220px, 100%);
+      /* ✅ Fix: mobile overflow */
+      min-height: 52px;
+      outline: none;
+      transition: border var(--transition);
+      flex: 1;
+      max-width: 290px;
     }
-    .cta-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(155,111,224,.12); }
-    .cta-input::placeholder { color: var(--muted); }
-    .cta-perks { display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap; font-size: .82rem; color: var(--muted); word-break: keep-all; overflow-wrap: break-word; }
-    .cta-perks span { display: flex; align-items: center; gap: .3rem; }
+
+    .cta-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(155, 111, 224, .18);
+    }
+
+    .cta-input::placeholder {
+      color: rgba(200, 175, 240, .45);
+    }
+
+    .cta-perks {
+      display: flex;
+      gap: 1.25rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: .82rem;
+      color: var(--muted);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .cta-perks span {
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+    }
 
     /* ─── FOOTER ─── */
-    footer { background: var(--bg2); }
+    footer {
+      background: #07021A;
+      border-top: 1px solid rgba(155, 111, 224, .18);
+    }
+
     .footer-wrap {
-      max-width: 1160px; margin: 0 auto;
-      padding: 2.5rem clamp(1.25rem,5vw,2rem);
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 1.25rem;
-      border-top: 1px solid var(--border);
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 2.5rem clamp(1.25rem, 5vw, 2rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
     }
+
     .foot-logo {
-      font-size: 1.05rem; font-weight: 700;
-      background: linear-gradient(120deg,var(--accent),var(--accent3));
-      background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-size: 1.05rem;
+      font-weight: 700;
+      background: linear-gradient(120deg, var(--accent), var(--accent3));
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .foot-links { display: flex; gap: 1.4rem; flex-wrap: wrap; }
-    .foot-links a { color: var(--muted); text-decoration: none; font-size: .82rem; transition: color .15s; }
-    .foot-links a:hover { color: var(--accent); }
-    .foot-copy { color: var(--muted); font-size: .78rem; }
+
+    .foot-links {
+      display: flex;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .foot-links a {
+      color: rgba(200, 175, 240, .55);
+      text-decoration: none;
+      font-size: .82rem;
+      transition: color .15s;
+    }
+
+    .foot-links a:hover {
+      color: var(--accent2);
+    }
+
+    .foot-copy {
+      color: rgba(200, 175, 240, .38);
+      font-size: .78rem;
+    }
 
     /* ─── FADE-UP (staggered children) ─── */
-    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity .55s ease-out, transform .55s ease-out; }
-    .fade-up.visible { opacity: 1; transform: translateY(0); }
-    .stagger-children > * { opacity: 0; transform: translateY(20px); transition: opacity .5s ease-out, transform .5s ease-out; }
-    .stagger-children.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay: .05s; }
-    .stagger-children.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay: .15s; }
-    .stagger-children.visible > *:nth-child(3) { opacity:1; transform:none; transition-delay: .25s; }
-    .stagger-children.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay: .35s; }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .5s ease-out, transform .5s ease-out;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-children>* {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .5s ease-out, transform .5s ease-out;
+    }
+
+    .stagger-children.visible>*:nth-child(1) {
+      opacity: 1;
+      transform: none;
+      transition-delay: .05s;
+    }
+
+    .stagger-children.visible>*:nth-child(2) {
+      opacity: 1;
+      transform: none;
+      transition-delay: .15s;
+    }
+
+    .stagger-children.visible>*:nth-child(3) {
+      opacity: 1;
+      transform: none;
+      transition-delay: .25s;
+    }
+
+    .stagger-children.visible>*:nth-child(4) {
+      opacity: 1;
+      transform: none;
+      transition-delay: .35s;
+    }
 
     /* ─── MOBILE STICKY CTA ─── */
-    .sticky-cta { display: none; position: fixed; bottom: 1rem; left: 1rem; right: 1rem; z-index: 300; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; transform: translateY(8px); }
-    @media(max-width:768px){
-      .sticky-cta { display: block; }
-      .sticky-cta.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
-      .sticky-cta .btn-primary { width: 100%; justify-content: center; display: flex; }
+    .sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 1rem;
+      left: 1rem;
+      right: 1rem;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s, transform .3s;
+      transform: translateY(8px);
+    }
+
+    @media(max-width:768px) {
+      .sticky-cta {
+        display: block;
+      }
+
+      .sticky-cta.visible {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .sticky-cta .btn-primary {
+        width: 100%;
+        justify-content: center;
+        display: flex;
+      }
     }
 
     /* ─── TOAST ─── */
     .toast {
-      position: fixed; bottom: 5rem; left: 50%; transform: translateX(-50%) translateY(20px);
-      background: #fff; border: 1px solid var(--card-border);
-      border-radius: 12px; padding: .9rem 1.5rem; font-size: .9rem; color: var(--text);
-      opacity: 0; pointer-events: none; transition: all .35s; z-index: 500;
-      white-space: nowrap; box-shadow: 0 8px 28px var(--shadow);
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(22, 8, 52, .95);
+      border: 1px solid rgba(155, 111, 224, .35);
+      border-radius: var(--radius-btn);
+      padding: 1rem 1.5rem;
+      font-size: var(--text-body);
+      color: rgba(220, 205, 255, .92);
+      opacity: 0;
+      pointer-events: none;
+      transition: all .35s;
+      z-index: 500;
+      white-space: nowrap;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, .45), 0 0 20px rgba(155, 111, 224, .15);
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
     /* ─── FATE SUMMARY MODAL ─── */
     .fate-modal {
-      display: none; position: fixed; inset: 0; z-index: 800;
-      align-items: center; justify-content: center; padding: 1rem;
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
     }
-    .fate-modal.open { display: flex; }
+
+    .fate-modal.open {
+      display: flex;
+    }
+
     .fate-overlay {
-      position: absolute; inset: 0;
-      background: rgba(8,4,20,.78);
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 4, 20, .78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       animation: fmFadeIn .3s ease-out both;
     }
-    @keyframes fmFadeIn { from{opacity:0} to{opacity:1} }
+
+    @keyframes fmFadeIn {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
     .fate-panel {
-      position: relative; z-index: 1;
-      width: min(94vw, 800px); max-height: 90vh; overflow-y: auto;
-      background: linear-gradient(160deg,rgba(28,16,56,.97),rgba(14,8,30,.98));
-      border: 1px solid rgba(155,111,224,.4);
-      border-radius: 28px; padding: clamp(1.5rem,4vw,2.6rem) clamp(1.2rem,4vw,2.4rem) clamp(1.5rem,4vw,2.2rem);
+      position: relative;
+      z-index: 1;
+      width: min(94vw, 800px);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, rgba(28, 16, 56, .97), rgba(14, 8, 30, .98));
+      border: 1px solid rgba(155, 111, 224, .4);
+      border-radius: var(--radius-section);
+      padding: clamp(1.5rem, 4vw, 2.6rem) clamp(1.2rem, 4vw, 2.4rem) clamp(1.5rem, 4vw, 2.2rem);
       box-shadow:
-        0 0 0 1px rgba(155,111,224,.12),
-        0 0 60px rgba(155,111,224,.18),
-        0 0 120px rgba(129,140,248,.08),
-        inset 0 1px 0 rgba(255,255,255,.04);
-      animation: fmPanelUp .45s cubic-bezier(.16,1,.3,1) both;
-      text-align: center; scrollbar-width: thin; scrollbar-color: rgba(155,111,224,.3) transparent;
+        0 0 0 1px rgba(155, 111, 224, .12),
+        0 0 60px rgba(155, 111, 224, .18),
+        0 0 120px rgba(129, 140, 248, .08),
+        inset 0 1px 0 rgba(255, 255, 255, .04);
+      animation: fmPanelUp .45s cubic-bezier(.16, 1, .3, 1) both;
+      text-align: center;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(155, 111, 224, .3) transparent;
     }
+
     @keyframes fmPanelUp {
-      from { opacity:0; transform: translateY(44px) scale(.96); }
-      to   { opacity:1; transform: none; }
+      from {
+        opacity: 0;
+        transform: translateY(44px) scale(.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
+
     .fate-eyebrow {
-      font-size: .68rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: .8rem;
-      display: flex; align-items: center; justify-content: center; gap: .6rem;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
     }
-    .fate-eyebrow::before, .fate-eyebrow::after {
-      content:''; flex:1; max-width:52px; height:1px;
-      background: linear-gradient(90deg,transparent,rgba(155,111,224,.55));
+
+    .fate-eyebrow::before,
+    .fate-eyebrow::after {
+      content: '';
+      flex: 1;
+      max-width: 52px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(155, 111, 224, .55));
     }
-    .fate-eyebrow::after { transform: scaleX(-1); }
+
+    .fate-eyebrow::after {
+      transform: scaleX(-1);
+    }
+
     .fate-main-title {
-      font-size: clamp(1.1rem,3.5vw,1.5rem); font-weight: 800;
-      color: #fff; letter-spacing: -.025em; margin-bottom: .4rem; line-height: 1.3; word-break: keep-all;
+      font-size: var(--text-h3);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -.025em;
+      margin-bottom: .4rem;
+      line-height: 1.3;
+      word-break: keep-all;
     }
+
     .fate-main-title span {
-      background: linear-gradient(135deg,#C084FC,#9B6FE0,#818CF8);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      background: linear-gradient(135deg, #C084FC, #9B6FE0, #818CF8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
+
     .fate-sub {
-      font-size: .83rem; color: rgba(200,175,255,.55); margin-bottom: 2rem;
+      font-size: var(--text-body);
+      color: rgba(200, 175, 255, .55);
+      margin-bottom: 2rem;
     }
+
     .fate-cards-row {
-      display: flex; gap: clamp(.55rem,2vw,.9rem);
-      justify-content: center; flex-wrap: nowrap;
-      overflow-x: auto; padding: .25rem .1rem 1rem;
+      display: flex;
+      gap: clamp(.55rem, 2vw, .9rem);
+      justify-content: center;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: .25rem .1rem 1rem;
       margin-bottom: .5rem;
       scrollbar-width: none;
     }
-    .fate-cards-row::-webkit-scrollbar { display: none; }
+
+    .fate-cards-row::-webkit-scrollbar {
+      display: none;
+    }
+
     .fate-card-item {
-      flex: 0 0 auto; width: clamp(82px,13.5vw,116px);
-      border-radius: 18px; padding: 1rem .65rem .9rem;
-      display: flex; flex-direction: column; align-items: center; gap: .4rem;
-      background: linear-gradient(160deg,rgba(155,111,224,.13),rgba(129,140,248,.05));
-      border: 1px solid rgba(155,111,224,.32);
+      flex: 0 0 auto;
+      width: clamp(82px, 13.5vw, 116px);
+      border-radius: var(--radius-card);
+      padding: 1rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      background: linear-gradient(160deg, rgba(155, 111, 224, .13), rgba(129, 140, 248, .05));
+      border: 1px solid rgba(155, 111, 224, .32);
       box-shadow:
-        0 0 0 1px rgba(155,111,224,.08),
-        0 0 16px rgba(155,111,224,.1),
-        inset 0 1px 0 rgba(255,255,255,.05);
-      position: relative; overflow: hidden;
-      animation: fmCardIn .5s cubic-bezier(.16,1,.3,1) both;
-      animation-delay: calc(var(--d,0) * 85ms);
+        0 0 0 1px rgba(155, 111, 224, .08),
+        0 0 16px rgba(155, 111, 224, .1),
+        inset 0 1px 0 rgba(255, 255, 255, .05);
+      position: relative;
+      overflow: hidden;
+      animation: fmCardIn .5s cubic-bezier(.16, 1, .3, 1) both;
+      animation-delay: calc(var(--d, 0) * 85ms);
       transition: transform .2s, box-shadow .2s;
     }
+
     .fate-card-item:hover {
       transform: translateY(-6px);
-      box-shadow: 0 0 0 1px rgba(155,111,224,.25), 0 0 28px rgba(155,111,224,.22), 0 12px 28px rgba(0,0,0,.35);
+      box-shadow: 0 0 0 1px rgba(155, 111, 224, .25), 0 0 28px rgba(155, 111, 224, .22), 0 12px 28px rgba(0, 0, 0, .35);
     }
+
     .fate-card-item::before {
-      content:''; position:absolute; top:-1px; left:18%; right:18%; height:1px;
-      background: linear-gradient(90deg,transparent,rgba(200,168,255,.65),transparent);
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 18%;
+      right: 18%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(200, 168, 255, .65), transparent);
     }
+
     .fate-card-item::after {
-      content:''; position:absolute; inset:0; border-radius:18px;
-      background: linear-gradient(105deg,transparent 35%,rgba(255,255,255,.03) 50%,transparent 65%);
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-card);
+      background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .03) 50%, transparent 65%);
     }
+
     @keyframes fmCardIn {
-      from { opacity:0; transform: translateY(22px) scale(.9); }
-      to   { opacity:1; transform: none; }
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(.9);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
+
     .fci-num {
-      font-size: .57rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-      color: rgba(155,111,224,.6);
+      font-size: .57rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(155, 111, 224, .6);
     }
-    .fci-sym  { font-size: 2.1rem; line-height:1; filter: drop-shadow(0 0 10px rgba(155,111,224,.65)); }
+
+    .fci-sym {
+      font-size: 2.1rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 10px rgba(155, 111, 224, .65));
+    }
+
     .fci-name {
-      font-size: clamp(.6rem,1.4vw,.7rem); font-weight: 700;
-      color: rgba(225,210,255,.9); line-height: 1.3; text-align: center; word-break: keep-all;
+      font-size: clamp(.6rem, 1.4vw, .7rem);
+      font-weight: 700;
+      color: rgba(225, 210, 255, .9);
+      line-height: 1.3;
+      text-align: center;
+      word-break: keep-all;
     }
+
     .fci-kw {
-      font-size: clamp(.54rem,1.2vw,.62rem);
-      color: rgba(155,111,224,.72); text-align: center; font-style: italic; line-height: 1.35;
+      font-size: clamp(.54rem, 1.2vw, .62rem);
+      color: rgba(155, 111, 224, .72);
+      text-align: center;
+      font-style: italic;
+      line-height: 1.35;
     }
+
     .fci-advice {
-      font-size: .52rem; font-weight: 700; letter-spacing: .06em;
-      background: rgba(155,111,224,.18); border: 1px solid rgba(155,111,224,.32);
-      border-radius: 6px; padding: .2rem .5rem;
-      color: rgba(200,168,255,.85); margin-top: .1rem;
+      font-size: .52rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      background: rgba(155, 111, 224, .18);
+      border: 1px solid rgba(155, 111, 224, .32);
+      border-radius: 6px;
+      padding: .2rem .5rem;
+      color: rgba(200, 168, 255, .85);
+      margin-top: .1rem;
     }
+
     .fate-pattern {
-      margin: 0 0 1.4rem; text-align: left;
-      background: linear-gradient(135deg,rgba(155,111,224,.14),rgba(129,140,248,.06));
-      border: 1px solid rgba(155,111,224,.35); border-radius: 14px;
+      margin: 0 0 1.4rem;
+      text-align: left;
+      background: linear-gradient(135deg, rgba(155, 111, 224, .14), rgba(129, 140, 248, .06));
+      border: 1px solid rgba(155, 111, 224, .35);
+      border-radius: 14px;
       padding: .9rem 1.15rem;
     }
+
     .fate-pattern-label {
-      font-size: .62rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
-      color: rgba(155,111,224,.7); margin-bottom: .3rem;
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(155, 111, 224, .7);
+      margin-bottom: .3rem;
     }
+
     .fate-pattern-title {
-      font-size: 1.05rem; font-weight: 800; color: #fff; margin-bottom: .35rem;
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: .35rem;
     }
+
     .fate-pattern-rare {
-      display: inline-block; font-size: .67rem;
-      background: rgba(155,111,224,.18); border: 1px solid rgba(155,111,224,.28);
-      border-radius: 99px; padding: .15rem .65rem; color: rgba(200,168,255,.8);
+      display: inline-block;
+      font-size: .67rem;
+      background: rgba(155, 111, 224, .18);
+      border: 1px solid rgba(155, 111, 224, .28);
+      border-radius: 99px;
+      padding: .15rem .65rem;
+      color: rgba(200, 168, 255, .8);
       margin-bottom: .5rem;
     }
+
     .fate-pattern-desc {
-      font-size: .8rem; color: rgba(200,175,240,.6); line-height: 1.65;
+      font-size: .85rem;
+      color: rgba(200, 175, 240, .6);
+      line-height: 1.65;
     }
+
     .fate-summary {
-      margin: 1.2rem 0 1.5rem; text-align: left;
-      background: rgba(255,255,255,.03); border: 1px solid rgba(155,111,224,.18);
-      border-radius: 12px; padding: 1rem 1.2rem;
+      margin: 1.2rem 0 1.5rem;
+      text-align: left;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid rgba(155, 111, 224, .18);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
     }
+
     .fate-summary-visible {
-      font-size: .84rem; color: rgba(220,205,255,.88); line-height: 1.78; margin-bottom: .55rem;
+      font-size: var(--text-body);
+      color: rgba(220, 205, 255, .88);
+      line-height: 1.78;
+      margin-bottom: .55rem;
     }
+
     .fate-summary-blurred {
-      font-size: .84rem; color: rgba(220,205,255,.88); line-height: 1.78;
-      filter: blur(5px); user-select: none; pointer-events: none;
+      font-size: var(--text-body);
+      color: rgba(220, 205, 255, .88);
+      line-height: 1.78;
+      filter: blur(5px);
+      user-select: none;
+      pointer-events: none;
     }
+
     .fate-micro {
-      font-size: .74rem; color: rgba(200,175,240,.45); text-align: center; margin-bottom: .7rem;
+      font-size: .74rem;
+      color: rgba(200, 175, 240, .45);
+      text-align: center;
+      margin-bottom: .7rem;
     }
+
     .fate-divider {
-      width: 52px; height: 1px; margin: .4rem auto 1.8rem;
-      background: linear-gradient(90deg,transparent,rgba(155,111,224,.45),transparent);
+      width: 52px;
+      height: 1px;
+      margin: .4rem auto 1.8rem;
+      background: linear-gradient(90deg, transparent, rgba(155, 111, 224, .45), transparent);
     }
+
     .fate-actions {
-      display: flex; gap: .85rem; justify-content: center; flex-wrap: wrap;
+      display: flex;
+      gap: .85rem;
+      justify-content: center;
+      flex-wrap: wrap;
     }
+
     .fate-btn-reset {
-      background: rgba(155,111,224,.1); border: 1px solid rgba(155,111,224,.32);
-      border-radius: 12px; padding: .8rem 1.7rem;
-      font-size: .9rem; font-weight: 700; font-family: inherit; cursor: pointer;
-      color: rgba(205,180,255,.88);
-      transition: background .18s, border-color .18s, transform .12s;
+      background: rgba(155, 111, 224, .1);
+      border: 1px solid rgba(155, 111, 224, .32);
+      border-radius: var(--radius-btn);
+      padding: var(--pad-btn);
+      font-size: var(--text-body);
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      color: rgba(205, 180, 255, .88);
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
     }
-    .fate-btn-reset:hover  { background: rgba(155,111,224,.18); border-color: rgba(155,111,224,.5); transform: translateY(-1px); }
-    .fate-btn-reset:active { transform: none; }
+
+    .fate-btn-reset:hover {
+      background: rgba(155, 111, 224, .18);
+      border-color: rgba(155, 111, 224, .5);
+      transform: translateY(-1px);
+    }
+
+    .fate-btn-reset:active {
+      transform: none;
+    }
 
     /* ─── RESPONSIVE ─── */
-    @media(max-width:640px){
-      .stat-bar { gap: 1.5rem; }
-      .hero-stats { gap: 1rem; }
-      .cta-form { flex-direction: column; align-items: stretch; }
-      .cta-input { max-width: 100%; }
-      .btn-primary { width: 100%; justify-content: center; }
+    @media(max-width:640px) {
+      .stat-bar {
+        gap: 1.5rem;
+      }
+
+      .hero-stats {
+        gap: 1rem;
+      }
+
+      .cta-form {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .cta-input {
+        max-width: 100%;
+      }
+
+      .btn-primary {
+        width: 100%;
+        justify-content: center;
+      }
 
       /* ── Tarot section mobile ── */
       .tarot-area {
         height: clamp(240px, 72vw, 340px);
         margin-top: 0;
       }
-      #tarot-section .section-title { font-size: clamp(1.55rem,6vw,2.2rem); }
-      #tarot-section .section-sub   { font-size: .85rem; margin-bottom: 1.8rem; }
+
+      #tarot-section .section-title {
+        font-size: clamp(1.55rem, 6vw, 2.2rem);
+      }
+
+      #tarot-section .section-sub {
+        font-size: .85rem;
+        margin-bottom: 1.8rem;
+      }
 
       /* ── Selection bar mobile ── */
-      #selection-bar { padding: .7rem 1rem; gap: .75rem; }
-      .sel-bar-text  { font-size: .8rem; }
-      .sel-bar-btn   { padding: .55rem 1rem; font-size: .82rem; }
+      #selection-bar {
+        padding: .7rem 1rem;
+        gap: .75rem;
+      }
+
+      .sel-bar-text {
+        font-size: .8rem;
+      }
+
+      .sel-bar-btn {
+        padding: .55rem 1rem;
+        font-size: .82rem;
+      }
 
       /* ── Fate modal → bottom sheet on mobile ── */
-      .fate-modal   { padding: 0; align-items: flex-end; }
-      .fate-panel   {
-        width: 100%; border-radius: 22px 22px 0 0;
-        max-height: 88vh; padding: 1.4rem 1rem 1.6rem;
+      .fate-modal {
+        padding: 0;
+        align-items: flex-end;
       }
+
+      .fate-panel {
+        width: 100%;
+        border-radius: 22px 22px 0 0;
+        max-height: 88vh;
+        padding: 1.4rem 1rem 1.6rem;
+      }
+
       .fate-card-item {
         width: clamp(68px, 17vw, 88px);
         padding: .7rem .45rem .65rem;
         border-radius: 14px;
       }
-      .fci-sym  { font-size: 1.6rem; }
-      .fci-name { font-size: .58rem; }
-      .fci-kw   { font-size: .52rem; }
-      .fate-actions {
-        flex-direction: column; gap: .65rem;
+
+      .fci-sym {
+        font-size: 1.6rem;
       }
-      .fate-btn-reset { width: 100%; padding: .8rem 1rem; }
-      .fate-actions .btn-primary { width: 100%; }
+
+      .fci-name {
+        font-size: .58rem;
+      }
+
+      .fci-kw {
+        font-size: .52rem;
+      }
+
+      .fate-actions {
+        flex-direction: column;
+        gap: .65rem;
+      }
+
+      .fate-btn-reset {
+        width: 100%;
+        padding: .8rem 1rem;
+      }
+
+      .fate-actions .btn-primary {
+        width: 100%;
+      }
     }
   </style>
 </head>
+
 <body>
 
-<div id="progress-bar" aria-hidden="true"></div>
+  <div id="progress-bar" aria-hidden="true"></div>
 
-<!-- ═══ NAV ═══ -->
-<nav id="main-nav">
-  <div class="nav-logo">✦ Tarot Signals</div>
-  <button class="nav-btn" onclick="scrollToSection('cta-section')">무료로 물어보기</button>
-</nav>
+  <!-- ═══ NAV ═══ -->
+  <nav id="main-nav">
+    <div class="nav-logo">✦ Tarot Signals</div>
+    <button class="nav-btn" onclick="scrollToSection('cta-section')">무료로 물어보기</button>
+  </nav>
 
-<!-- ═══ HERO ═══ -->
-<section id="hero">
-  <div class="hero-content">
-    <div class="hero-badge fade-up">
-      <div class="hero-badge-dot"></div>
-      타로 시그널 · 20대 전용
+  <!-- ═══ HERO ═══ -->
+  <section id="hero">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <div class="hero-badge fade-up">
+        <div class="hero-badge-dot"></div>
+        타로 시그널 · 20대 전용
+      </div>
+
+      <h1 class="hero-title fade-up" style="transition-delay:.1s">
+        말하지 못한 감정도
+        <span class="gradient-text">카드는 알아요</span>
+      </h1>
+
+      <p class="hero-sub fade-up" style="transition-delay:.2s">
+        직감 하나로 충분해요. 지금 가장 마음에 걸리는 것, 그대로 가져오세요.
+      </p>
+
+      <div class="hero-btns fade-up" style="transition-delay:.28s">
+        <button class="btn-primary" onclick="goToTarot()">🔮 지금 카드 뽑아보기</button>
+      </div>
+
+      <div class="hero-cards fade-up" style="transition-delay:.36s">
+        <div class="hcard"><span class="hcard-sym">🌙</span></div>
+        <div class="hcard"><span class="hcard-sym">⭐</span></div>
+        <div class="hcard"><span class="hcard-sym">☀️</span></div>
+      </div>
     </div>
+  </section>
 
-    <h1 class="hero-title fade-up" style="transition-delay:.1s">
-      말하지 못한 감정도
-      <span class="gradient-text">카드는 알아요</span>
-    </h1>
-
-    <p class="hero-sub fade-up" style="transition-delay:.2s">
-      직감 하나로 충분해요. 지금 가장 마음에 걸리는 것, 그대로 가져오세요.
-    </p>
-
-    <div class="hero-btns fade-up" style="transition-delay:.28s">
-      <button class="btn-primary" onclick="goToTarot()">🔮 지금 카드 뽑아보기</button>
-    </div>
-
-    <div class="hero-cards fade-up" style="transition-delay:.36s">
-      <div class="hcard"><span class="hcard-sym">🌙</span></div>
-      <div class="hcard"><span class="hcard-sym">⭐</span></div>
-      <div class="hcard"><span class="hcard-sym">☀️</span></div>
-    </div>
-
-    <div class="hero-stats fade-up" style="transition-delay:.44s">
-      <div class="hero-stat">✦ <strong>무료</strong> 즉시 체험</div>
-      <div class="hero-stat">✦ <strong>전문 리더</strong> 직접 상담</div>
-      <div class="hero-stat">✦ <strong>완전 익명</strong></div>
-    </div>
+  <!-- ── 핑크 히어로 → 화이트 브릿지 ── -->
+  <!-- ── 섹션 구분 ── -->
+  <div class="sect-div">
+    <div class="sect-div-orn">✦ &nbsp; ✦ &nbsp; ✦</div>
   </div>
-</section>
 
-<!-- ── 다크 히어로 → 라이트 브릿지 ── -->
-<div class="bridge-light"></div>
+  <!-- ═══ PROBLEM ═══ -->
+  <section class="section-white">
+    <div class="wrap fade-up" style="text-align:center">
+      <p class="section-label"><span class="sect-num">01 —</span> 공감</p>
+      <h2 class="section-title">혼자 안고 있기엔 너무 무거운 질문들</h2>
+      <p class="section-sub">에타 비밀 게시판엔 올리기 애매하고, 친구한테 말하긴 또 부담스러운 그 이야기.</p>
 
-<!-- ── 섹션 구분 ── -->
-<div class="sect-div">
-  <div class="sect-div-orn">✦ &nbsp; ✦ &nbsp; ✦</div>
-</div>
-
-<!-- ═══ PROBLEM ═══ -->
-<section class="section-white">
-  <div class="wrap fade-up" style="text-align:center">
-    <p class="section-label"><span class="sect-num">01 —</span> 공감</p>
-    <h2 class="section-title">혼자 안고 있기엔 너무 무거운 질문들</h2>
-    <p class="section-sub">에타 비밀 게시판엔 올리기 애매하고, 친구한테 말하긴 또 부담스러운 그 이야기.</p>
-
-    <div class="pain-grid stagger-children">
-      <article class="pain-card">
-        <div class="pain-icon pi-1">💭</div>
-        <strong class="pain-title">"나만 이 사람을 특별하게 생각하는 걸까?"</strong>
-        <p class="pain-desc">썸인 것 같기도 하고 아닌 것 같기도 하고. 먼저 물어보자니 어색해지면 어떡하지 싶고.</p>
-      </article>
-      <article class="pain-card">
-        <div class="pain-icon pi-2">🎓</div>
-        <strong class="pain-title">"남들은 다 정했는데 나만 아직도 모르겠어"</strong>
-        <p class="pain-desc">전공, 취업, 진로... 결정은 해야 하는데 뭘 원하는지도 불분명해서 그냥 현타만 와.</p>
-      </article>
-      <article class="pain-card">
-        <div class="pain-icon pi-3">🌊</div>
-        <strong class="pain-title">"이유도 없는데 요즘 계속 공허해"</strong>
-        <p class="pain-desc">바쁘게 살고 있는데 뭔가 허전하고. 슬럼프인지 번아웃인지, 그냥 쉬고 싶은 건지도 모르겠어.</p>
-      </article>
+      <div class="pain-grid stagger-children">
+        <article class="pain-card">
+          <div class="pain-icon pi-1">💭</div>
+          <strong class="pain-title">"나만 이 사람을 특별하게 생각하는 걸까?"</strong>
+          <p class="pain-desc">썸인 것 같기도 하고 아닌 것 같기도 하고. 먼저 물어보자니 어색해지면 어떡하지 싶고.</p>
+        </article>
+        <article class="pain-card">
+          <div class="pain-icon pi-2">🎓</div>
+          <strong class="pain-title">"남들은 다 정했는데 나만 아직도 모르겠어"</strong>
+          <p class="pain-desc">전공, 취업, 진로... 결정은 해야 하는데 뭘 원하는지도 불분명해서 그냥 현타만 와.</p>
+        </article>
+        <article class="pain-card">
+          <div class="pain-icon pi-3">🌊</div>
+          <strong class="pain-title">"이유도 없는데 요즘 계속 공허해"</strong>
+          <p class="pain-desc">바쁘게 살고 있는데 뭔가 허전하고. 슬럼프인지 번아웃인지, 그냥 쉬고 싶은 건지도 모르겠어.</p>
+        </article>
+      </div>
     </div>
+  </section>
+
+  <!-- ── 섹션 구분 ── -->
+  <div class="sect-div">
+    <div class="sect-div-orn">✦ &nbsp; ✦ &nbsp; ✦</div>
   </div>
-</section>
 
-<!-- ── 섹션 구분 ── -->
-<div class="sect-div">
-  <div class="sect-div-orn">✦ &nbsp; ✦ &nbsp; ✦</div>
-</div>
+  <!-- ═══ HOW IT WORKS ═══ -->
+  <section class="section-tinted">
+    <div class="wrap fade-up" style="text-align:center">
+      <p class="section-label"><span class="sect-num">02 —</span> 이용 방법</p>
+      <h2 class="section-title">3단계, 60초면 충분해요</h2>
+      <p class="section-sub">회원가입 없이, 지금 이 순간 바로 시작할 수 있어요.</p>
 
-<!-- ═══ HOW IT WORKS ═══ -->
-<section class="section-tinted">
-  <div class="wrap fade-up" style="text-align:center">
-    <p class="section-label"><span class="sect-num">02 —</span> 이용 방법</p>
-    <h2 class="section-title">3단계, 60초면 충분해요</h2>
-    <p class="section-sub">회원가입 없이, 지금 이 순간 바로 시작할 수 있어요.</p>
-
-    <div class="steps-wrap">
-      <div class="steps stagger-children">
-        <div class="step">
-          <div class="step-num">1</div>
-          <strong class="step-title">질문 하나 떠올리기</strong>
-          <p class="step-desc">지금 가장 마음에 걸리는 것 딱 하나만. 애매해도, 작아도 괜찮아요.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <strong class="step-title">끌리는 카드 고르기</strong>
-          <p class="step-desc">직감대로 클릭하면 지금의 당신에게 맞는 메시지가 펼쳐져요.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <strong class="step-title">더 알고 싶으면 무료 상담</strong>
-          <p class="step-desc">궁금한 게 더 남았다면 전문 리더가 24시간 안에 직접 연락드려요.</p>
+      <div class="steps-wrap">
+        <div class="steps stagger-children">
+          <div class="step">
+            <div class="step-num">1</div>
+            <strong class="step-title">질문 하나 떠올리기</strong>
+            <p class="step-desc">지금 가장 마음에 걸리는 것 딱 하나만. 애매해도, 작아도 괜찮아요.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <strong class="step-title">끌리는 카드 고르기</strong>
+            <p class="step-desc">직감대로 클릭하면 지금의 당신에게 맞는 메시지가 펼쳐져요.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <strong class="step-title">더 알고 싶으면 무료 상담</strong>
+            <p class="step-desc">궁금한 게 더 남았다면 전문 리더가 24시간 안에 직접 연락드려요.</p>
+          </div>
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- ── 섹션 구분 ── -->
+  <div class="sect-div">
+    <div class="sect-div-orn">✦ &nbsp; ✦ &nbsp; ✦</div>
   </div>
-</section>
 
-<!-- ── 라이트 → 다크 브릿지 ── -->
-<div class="bridge-dark"></div>
+  <!-- ═══ TAROT INTERACTIVE (DARK) ═══ -->
+  <section id="tarot-section">
+    <div class="tarot-inner wrap fade-up" style="text-align:center">
+      <p class="section-label"><span class="sect-num">03 —</span> 지금 바로 체험</p>
+      <h2 class="section-title">마음속 질문을 품고 <span class="gradient-text">카드를 골라봐요</span></h2>
+      <p class="section-sub" style="margin-left:auto;margin-right:auto">이끌리는 카드가 지금의 당신에게 말을 걸어올 거예요.</p>
 
-<!-- ═══ TAROT INTERACTIVE (DARK) ═══ -->
-<section id="tarot-section">
-  <div class="tarot-inner wrap fade-up" style="text-align:center">
-    <p class="section-label"><span class="sect-num">03 —</span> 지금 바로 체험</p>
-    <h2 class="section-title">마음속 질문을 품고 <span class="gradient-text">카드를 골라봐요</span></h2>
-    <p class="section-sub" style="margin-left:auto;margin-right:auto">이끌리는 카드가 지금의 당신에게 말을 걸어올 거예요.</p>
+      <div class="tarot-area" id="tarotArea"></div>
+      <p class="tarot-prompt" id="tarotPrompt">마음이 이끌리는 카드 5장을 골라주세요</p>
 
-    <div class="tarot-area" id="tarotArea"></div>
-    <p class="tarot-prompt" id="tarotPrompt">마음이 이끌리는 카드 5장을 골라주세요</p>
-
-    <div class="tarot-result" id="tarotResult">
-      <span class="res-tag">오늘 당신에게 온 카드</span>
-      <span class="res-sym" id="resSym"></span>
-      <div class="res-title" id="resTitle"></div>
-      <div class="res-divider"></div>
-      <div class="res-desc" id="resDesc"></div>
-      <div class="res-tease" id="resTease"></div>
-      <div class="res-actions">
-        <button class="btn-primary" onclick="scrollToSection('cta-section')">🌟 24시간 내 무료 상담 받기</button>
-        <button class="btn-reset" onclick="resetTarot()">↺ 다른 질문으로 다시 뽑기</button>
-        <button class="btn-save" onclick="saveResultAsImage()">⬇ 이미지로 저장하기</button>
-        <button class="btn-kakao" onclick="shareKakao()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.477 3 2 6.582 2 11c0 2.74 1.63 5.16 4.13 6.67L5.2 21l4.22-2.1C10.25 19.27 11.1 19.4 12 19.4c5.523 0 10-3.582 10-8S17.523 3 12 3z"/></svg>
-          카카오톡으로 공유하기
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ SELECTION STICKY BAR ══ -->
-<div id="selection-bar">
-  <span class="sel-bar-text">오늘의 운세를 알려줄 5장을 골라주세요 <span class="sel-bar-count" id="selCount">(0/5)</span></span>
-  <button class="sel-bar-btn" id="selNextBtn" onclick="onSelectionComplete()">다음으로 →</button>
-</div>
-
-<!-- ── 다크 → 라이트 브릿지 ── -->
-<div class="bridge-light"></div>
-
-<!-- ═══ SOCIAL PROOF ═══ -->
-<section class="section-white">
-  <div class="wrap fade-up">
-    <div style="text-align:center">
-      <p class="section-label"><span class="sect-num">04 —</span> 실제 후기</p>
-      <h2 class="section-title">직접 받아봐야 알아요</h2>
-      <p class="section-sub" style="margin-left:auto;margin-right:auto">카드를 받아보신 분들이 직접 남긴 이야기예요.</p>
-    </div>
-
-    <div class="reviews-grid stagger-children">
-      <div class="review-card">
-        <div class="r-stars">★★★★★</div>
-        <div class="r-text">"취업 준비하면서 방향을 못 잡고 있었는데 카드 하나가 딱 지금 제 상황을 짚어줬어요. 심층 상담까지 받고 나서 많이 정리됐어요."</div>
-        <div class="r-author">
-          <div class="r-av av-a">지</div>
-          <div><div class="r-name">지민 님</div><div class="r-meta">대학교 4학년 · 취업 준비</div></div>
-        </div>
-      </div>
-      <div class="review-card">
-        <div class="r-stars">★★★★★</div>
-        <div class="r-text">"썸남이랑 관계가 애매했는데 카드 결과가 너무 공감돼서 소름이었어요. 상담 후에 어떻게 행동할지 용기가 생겼어요."</div>
-        <div class="r-author">
-          <div class="r-av av-b">수</div>
-          <div><div class="r-name">수빈 님</div><div class="r-meta">대학교 2학년 · 연애 고민</div></div>
-        </div>
-      </div>
-      <div class="review-card">
-        <div class="r-stars">★★★★☆</div>
-        <div class="r-text">"타로 처음이었는데 직접 해볼 수 있어서 부담 없었어요. 결과가 제 상황이랑 맞아서 신기하고 위로도 됐어요."</div>
-        <div class="r-author">
-          <div class="r-av av-c">태</div>
-          <div><div class="r-name">태형 님</div><div class="r-meta">대학교 3학년 · 진로 고민</div></div>
-        </div>
-      </div>
-      <div class="review-card">
-        <div class="r-stars">★★★★★</div>
-        <div class="r-text">"이유 없이 우울했는데 카드를 뽑고 나서 왜 이런 감정이었는지 조금은 이해됐어요. 심리적으로 많이 도움이 됐습니다."</div>
-        <div class="r-author">
-          <div class="r-av av-d">예</div>
-          <div><div class="r-name">예진 님</div><div class="r-meta">직장인 1년차 · 감정 정리</div></div>
+      <div class="tarot-result" id="tarotResult">
+        <span class="res-tag">오늘 당신에게 온 카드</span>
+        <span class="res-sym" id="resSym"></span>
+        <div class="res-title" id="resTitle"></div>
+        <div class="res-divider"></div>
+        <div class="res-desc" id="resDesc"></div>
+        <div class="res-tease" id="resTease"></div>
+        <div class="res-actions">
+          <button class="btn-primary" onclick="scrollToSection('cta-section')">🌟 24시간 내 무료 상담 받기</button>
+          <button class="btn-reset" onclick="resetTarot()">↺ 다른 질문으로 다시 뽑기</button>
+          <button class="btn-save" onclick="saveResultAsImage()">⬇ 이미지로 저장하기</button>
+          <button class="btn-kakao" onclick="shareKakao()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 3C6.477 3 2 6.582 2 11c0 2.74 1.63 5.16 4.13 6.67L5.2 21l4.22-2.1C10.25 19.27 11.1 19.4 12 19.4c5.523 0 10-3.582 10-8S17.523 3 12 3z" />
+            </svg>
+            카카오톡으로 공유하기
+          </button>
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="stat-bar stagger-children">
-      <div class="stat-item">
-        <div class="stat-num gradient-text" data-target="2400" data-suffix="+">0+</div>
-        <div class="stat-label">누적 체험자</div>
+  <!-- ══ SELECTION STICKY BAR ══ -->
+  <div id="selection-bar">
+    <span class="sel-bar-text">오늘의 운세를 알려줄 5장을 골라주세요 <span class="sel-bar-count" id="selCount">(0/5)</span></span>
+    <button class="sel-bar-btn" id="selNextBtn" onclick="onSelectionComplete()">다음으로 →</button>
+  </div>
+
+  <!-- ── 섹션 구분 ── -->
+  <div class="sect-div">
+    <div class="sect-div-orn">✦ &nbsp; ✦ &nbsp; ✦</div>
+  </div>
+
+  <!-- ═══ SOCIAL PROOF ═══ -->
+  <section class="section-white">
+    <div class="wrap fade-up">
+      <div style="text-align:center">
+        <p class="section-label"><span class="sect-num">04 —</span> 실제 후기</p>
+        <h2 class="section-title">직접 받아봐야 알아요</h2>
+        <p class="section-sub" style="margin-left:auto;margin-right:auto">카드를 받아보신 분들이 직접 남긴 이야기예요.</p>
       </div>
-      <div class="stat-item">
-        <div class="stat-num gradient-text" data-target="4.9" data-suffix="" data-decimal="1">0</div>
-        <div class="stat-label">평균 만족도</div>
+
+      <div class="reviews-grid stagger-children">
+        <div class="review-card">
+          <div class="r-stars">★★★★★</div>
+          <div class="r-text">"취업 준비하면서 방향을 못 잡고 있었는데 카드 하나가 딱 지금 제 상황을 짚어줬어요. 심층 상담까지 받고 나서 많이 정리됐어요."</div>
+          <div class="r-author">
+            <div class="r-av av-a">지</div>
+            <div>
+              <div class="r-name">지민 님</div>
+              <div class="r-meta">대학교 4학년 · 취업 준비</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="r-stars">★★★★★</div>
+          <div class="r-text">"썸남이랑 관계가 애매했는데 카드 결과가 너무 공감돼서 소름이었어요. 상담 후에 어떻게 행동할지 용기가 생겼어요."</div>
+          <div class="r-author">
+            <div class="r-av av-b">수</div>
+            <div>
+              <div class="r-name">수빈 님</div>
+              <div class="r-meta">대학교 2학년 · 연애 고민</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="r-stars">★★★★☆</div>
+          <div class="r-text">"타로 처음이었는데 직접 해볼 수 있어서 부담 없었어요. 결과가 제 상황이랑 맞아서 신기하고 위로도 됐어요."</div>
+          <div class="r-author">
+            <div class="r-av av-c">태</div>
+            <div>
+              <div class="r-name">태형 님</div>
+              <div class="r-meta">대학교 3학년 · 진로 고민</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="r-stars">★★★★★</div>
+          <div class="r-text">"이유 없이 우울했는데 카드를 뽑고 나서 왜 이런 감정이었는지 조금은 이해됐어요. 심리적으로 많이 도움이 됐습니다."</div>
+          <div class="r-author">
+            <div class="r-av av-d">예</div>
+            <div>
+              <div class="r-name">예진 님</div>
+              <div class="r-meta">직장인 1년차 · 감정 정리</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="r-stars">★★★★★</div>
+          <div class="r-text">"솔직히 큰 기대 안 하고 재미로 본 건데, 지금 제 상황이랑 딱 맞는 카드가 나와서 소름 돋았어요. 덕분에 막막했던 마음이 조금은 가벼워진 느낌이에요"
+            <div class="r-author">
+              <div class="r-av av-d">수진</div>
+              <div>
+                <div class="r-name">수진 님</div>
+                <div class="r-meta">취준생 · 진로 고민</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-bar stagger-children">
+          <div class="stat-item">
+            <div class="stat-num gradient-text" data-target="2400" data-suffix="+">0+</div>
+            <div class="stat-label">누적 체험자</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num gradient-text" data-target="4.9" data-suffix="" data-decimal="1">0</div>
+            <div class="stat-label">평균 만족도</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num gradient-text" data-target="97" data-suffix="%">0%</div>
+            <div class="stat-label">재방문율</div>
+          </div>
+        </div>
       </div>
-      <div class="stat-item">
-        <div class="stat-num gradient-text" data-target="97" data-suffix="%">0%</div>
-        <div class="stat-label">재방문율</div>
+  </section>
+
+  <!-- ── 화이트 → 연보라 브릿지 ── -->
+  <div class="bridge-soft"></div>
+
+  <!-- ═══ CTA ═══ -->
+  <section id="cta-section">
+    <div class="wrap fade-up">
+      <div class="cta-orb"></div>
+      <div class="cta-box">
+        <p class="section-label" style="justify-content:center"><span class="sect-num">05 —</span> 무료 심층 상담</p>
+        <h2 class="cta-title">카드 한 장에서 시작된 이야기, <span class="gradient-text">전문가와 함께 풀어봐요</span></h2>
+        <p class="cta-sub">아래 버튼을 누르면 신청 폼으로 이동합니다. 전문 타로리더가 <strong>24시간 이내에 연락드려요.</strong></p>
+
+        <div class="cta-form">
+          <a class="btn-primary" href="https://smore.im/form/8nGKSlmsBY" target="_blank" rel="noopener noreferrer"
+            style="text-decoration:none;">24시간 내 무료 상담 받기</a>
+        </div>
+
+        <div class="cta-perks">
+          <span>✦ 24시간 내 연락</span>
+          <span>✦ 익명 보장</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-wrap">
+      <div class="foot-logo">✦ Tarot Signals</div>
+      <div class="foot-links">
+        <a href="javascript:void(0)">서비스 소개</a>
+        <a href="javascript:void(0)">이용약관</a>
+        <a href="javascript:void(0)">개인정보처리방침</a>
+        <a href="javascript:void(0)">문의하기</a>
+      </div>
+      <div class="foot-copy">© 2026 Tarot Signals. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <div class="sticky-cta" id="stickyCTA">
+    <button class="btn-primary" onclick="scrollToSection('cta-section')">🌟 무료 체험 신청하기</button>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <!-- ─── FATE SUMMARY MODAL ─── -->
+  <div id="fateModal" class="fate-modal" role="dialog" aria-modal="true" aria-labelledby="fateModalTitle">
+    <div class="fate-overlay" id="fateOverlay" onclick="closeFateModal(false)"></div>
+    <div class="fate-panel">
+      <div class="fate-eyebrow">✦ 운명의 신호 ✦</div>
+      <h2 class="fate-main-title" id="fateModalTitle">당신이 선택한 <span>5장의 운명 카드</span></h2>
+      <p class="fate-sub">카드가 전하는 메시지를 전문 리더와 함께 풀어보세요</p>
+      <div class="fate-pattern" id="fatePattern"></div>
+      <div class="fate-cards-row" id="fateCardList"></div>
+      <div class="fate-summary" id="fateSummary"></div>
+      <div class="fate-divider"></div>
+      <p class="fate-micro">✦ 분석이 완료되었습니다 — 리포트를 열어볼까요?</p>
+      <div class="fate-actions">
+        <button class="fate-btn-reset" onclick="closeFateModal(true)">↺ 다시 선택</button>
+        <button class="btn-primary" onclick="proceedFromModal()">내 카드 리딩 리포트 확인하기 →</button>
       </div>
     </div>
   </div>
-</section>
 
-<!-- ── 섹션 구분 ── -->
-<div class="sect-div">
-  <div class="sect-div-orn">✦ &nbsp; ✦ &nbsp; ✦</div>
-</div>
+  <script>
+    /* ── ✅ Fix: renamed from scrollTo (conflicts with window.scrollTo) ── */
+    function scrollToSection(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }
 
-<!-- ═══ CTA ═══ -->
-<section id="cta-section">
-  <div class="wrap fade-up">
-    <div class="cta-orb"></div>
-    <div class="cta-box">
-      <p class="section-label" style="justify-content:center"><span class="sect-num">05 —</span> 무료 심층 상담</p>
-      <h2 class="cta-title">카드 한 장에서 시작된 이야기, <span class="gradient-text">전문가와 함께 풀어봐요</span></h2>
-      <p class="cta-sub">아래 버튼을 누르면 신청 폼으로 이동합니다. 전문 타로리더가 <strong>24시간 이내에 직접 연락드려요.</strong></p>
+    /* ── Toast ── */
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3200);
+    }
 
-      <div class="cta-form">
-        <a class="btn-primary" href="https://smore.im/form/8nGKSlmsBY" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">24시간 내 무료 상담 받기</a>
-      </div>
+    /* ── Scroll progress bar ── */
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('progress-bar').style.width = (scrollTop / docH * 100) + '%';
+      const heroH = document.getElementById('hero')?.offsetHeight ?? window.innerHeight;
+      document.getElementById('main-nav').classList.toggle('scrolled', scrollTop > heroH * 0.82);
+      const sticky = document.getElementById('stickyCTA');
+      sticky.classList.toggle('visible', scrollTop > 500);
+    }, { passive: true });
 
-      <div class="cta-perks">
-        <span>✦ 완전 무료</span>
-        <span>✦ 24시간 내 연락</span>
-        <span>✦ 익명 보장</span>
-        <span>✦ 부담 없음</span>
-      </div>
-    </div>
-  </div>
-</section>
+    /* ═══ HERO CANVAS STAR FIELD ═══
+       3-layer parallax · individual twinkle · nebula glow · mouse+gyro
+       Renders on single Canvas in rAF loop — no DOM spam
+    ════════════════════════════════════════════════════ */
+    (function () {
+      'use strict';
+      const canvas = document.getElementById('hero-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d', { alpha: true });
 
-<!-- ═══ FOOTER ═══ -->
-<footer>
-  <div class="footer-wrap">
-    <div class="foot-logo">✦ Tarot Signals</div>
-    <div class="foot-links">
-      <a href="javascript:void(0)">서비스 소개</a>
-      <a href="javascript:void(0)">이용약관</a>
-      <a href="javascript:void(0)">개인정보처리방침</a>
-      <a href="javascript:void(0)">문의하기</a>
-    </div>
-    <div class="foot-copy">© 2026 Tarot Signals. All rights reserved.</div>
-  </div>
-</footer>
+      /* ── State ── */
+      let W = 0, H = 0, dpr = 1;
+      let tgtX = 0.5, tgtY = 0.5;   // raw input  (0–1)
+      let curX = 0.5, curY = 0.5;   // smoothed
+      let rafId = 0;
+      const T0 = performance.now();
 
-<div class="sticky-cta" id="stickyCTA">
-  <button class="btn-primary" onclick="scrollToSection('cta-section')">🌟 무료 체험 신청하기</button>
-</div>
-<div class="toast" id="toast"></div>
+      /* ── Colour palette  60 % champagne-gold  /  25 % soft-pink  /  15 % white ── */
+      const PAL = [
+        [255, 218, 148], [248, 210, 135], [238, 200, 118],   /* gold  1-3 */
+        [255, 225, 155], [242, 208, 128], [230, 192, 112],   /* gold  4-6 */
+        [255, 222, 145],                                      /* gold  7   */
+        [255, 180, 210], [240, 155, 190],                    /* pink  8-9 */
+        [255, 255, 255],                                      /* white 10  */
+      ];
 
-<!-- ─── FATE SUMMARY MODAL ─── -->
-<div id="fateModal" class="fate-modal" role="dialog" aria-modal="true" aria-labelledby="fateModalTitle">
-  <div class="fate-overlay" id="fateOverlay" onclick="closeFateModal(false)"></div>
-  <div class="fate-panel">
-    <div class="fate-eyebrow">✦ 운명의 신호 ✦</div>
-    <h2 class="fate-main-title" id="fateModalTitle">당신이 선택한 <span>5장의 운명 카드</span></h2>
-    <p class="fate-sub">카드가 전하는 메시지를 전문 리더와 함께 풀어보세요</p>
-    <div class="fate-pattern" id="fatePattern"></div>
-    <div class="fate-cards-row" id="fateCardList"></div>
-    <div class="fate-summary" id="fateSummary"></div>
-    <div class="fate-divider"></div>
-    <p class="fate-micro">✦ 분석이 완료되었습니다 — 리포트를 열어볼까요?</p>
-    <div class="fate-actions">
-      <button class="fate-btn-reset" onclick="closeFateModal(true)">↺ 다시 선택</button>
-      <button class="btn-primary" onclick="proceedFromModal()">내 카드 리딩 리포트 확인하기 →</button>
-    </div>
-  </div>
-</div>
+      /* ── Layer config ──
+           px  = max parallax offset (pixels) at full cursor range
+           glow= whether to render bloom halo
+           gR  = shadowBlur multiplier                                ── */
+      const isMobile = window.innerWidth < 768;
+      const LAYER_DEFS = [
+        { n: isMobile ? 60 : 145, r0: 0.4, r1: 1.0, px: 6, twS0: 0.30, twS1: 0.72, glow: false },
+        { n: isMobile ? 35 : 80, r0: 0.9, r1: 1.7, px: 17, twS0: 0.48, twS1: 1.00, glow: true, gR: 3.5 },
+        { n: isMobile ? 15 : 35, r0: 1.5, r1: 2.7, px: 34, twS0: 0.62, twS1: 1.25, glow: true, gR: 6.0 },
+      ];
 
-<script>
-/* ── ✅ Fix: renamed from scrollTo (conflicts with window.scrollTo) ── */
-function scrollToSection(id){
-  document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
-}
+      /* ── Nebula / Glow-cloud definitions (normalised coords) ── */
+      const NEBULAE = [
+        { x: 0.22, y: 0.38, rx: 0.40, ry: 0.33, px: 10, c: [155, 111, 224], a: 0.15 },
+        { x: 0.78, y: 0.62, rx: 0.30, ry: 0.26, px: 19, c: [240, 120, 175], a: 0.13 },
+        { x: 0.57, y: 0.20, rx: 0.25, ry: 0.20, px: 8, c: [200, 80, 140], a: 0.10 },
+      ];
 
-/* ── Toast ── */
-function showToast(msg){
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'), 3200);
-}
+      let stars = [];
+      function rnd(a, b) { return a + Math.random() * (b - a); }
 
-/* ── Scroll progress bar ── */
-window.addEventListener('scroll', ()=>{
-  const scrollTop = window.scrollY;
-  const docH = document.documentElement.scrollHeight - window.innerHeight;
-  document.getElementById('progress-bar').style.width = (scrollTop / docH * 100) + '%';
-  const heroH = document.getElementById('hero')?.offsetHeight ?? window.innerHeight;
-  document.getElementById('main-nav').classList.toggle('scrolled', scrollTop > heroH * 0.82);
-  const sticky = document.getElementById('stickyCTA');
-  sticky.classList.toggle('visible', scrollTop > 500);
-}, {passive:true});
+      function initStars() {
+        stars = [];
+        LAYER_DEFS.forEach(l => {
+          for (let i = 0; i < l.n; i++) {
+            stars.push({
+              nx: Math.random(),
+              ny: Math.random(),
+              r: rnd(l.r0, l.r1),
+              px: l.px,
+              col: PAL[Math.floor(Math.random() * PAL.length)],
+              phase: rnd(0, Math.PI * 2),
+              speed: rnd(l.twS0, l.twS1),
+              amp: rnd(0.28, 0.58),
+              base: rnd(0.55, 0.95),
+              glow: l.glow,
+              gR: l.gR || 0,
+            });
+          }
+        });
+      }
 
-/* ── Tarot deck — Major Arcana 0–21 ── */
-const DECK = [
-  // 0 — The Fool
-  { sym:'🌈', arc:'THE FOOL',
-    title:'광대 — 새로운 시작',
-    desc:'지금 당신은 아직 펼쳐지지 않은 이야기의 첫 페이지 앞에 서 있어요. 완벽하게 준비되지 않아도 괜찮아요, 일단 한 발을 내딛는 용기가 전부예요. 두려움보다 설렘이 앞서야 할 순간이에요. 새로운 시작은 항상 어딘가 어설프고 무모해 보이는 법이니까요.',
-    tease:'광대 카드가 예고하는 당신의 첫걸음이 어디로 향할지, 전문 리더와 함께 확인해 보세요', type:'start', g:'tc-g4' },
+      /* ── Canvas resize ── */
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2); /* cap 2× for perf */
+        const p = canvas.parentElement;
+        W = p.offsetWidth || window.innerWidth;
+        H = p.offsetHeight || window.innerHeight;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initStars();
+      }
 
-  // 1 — The Magician
-  { sym:'✨', arc:'THE MAGICIAN',
-    title:'마법사 — 잠재력의 발현',
-    desc:'지금 당신 손 안에는 생각보다 많은 것들이 이미 쥐어져 있어요. 아직 꺼내지 않은 재능과 가능성이 당신 안에서 기다리고 있어요. 의심 대신 집중을 선택하면 원하는 것을 현실로 만들 수 있는 시기예요. 지금이 바로 행동에 옮길 때예요.',
-    tease:'마법사 카드가 드러내는 당신만의 숨겨진 가능성, 리더와 함께 구체적으로 풀어봐요', type:'action', g:'tc-g1' },
+      /* ── Draw nebula (elliptical radial gradient via scale trick) ── */
+      function drawNebulae(nx, ny) {
+        NEBULAE.forEach(n => {
+          const cx = n.x * W + nx * n.px;
+          const cy = n.y * H + ny * n.px;
+          const rx = n.rx * Math.max(W, H) * 0.55;
+          const ry = n.ry * Math.max(W, H) * 0.55;
+          const minR = Math.min(rx, ry);
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.scale(rx / minR, ry / minR);
+          const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, minR);
+          gr.addColorStop(0, `rgba(${n.c[0]},${n.c[1]},${n.c[2]},${n.a})`);
+          gr.addColorStop(0.42, `rgba(${n.c[0]},${n.c[1]},${n.c[2]},${(n.a * 0.36).toFixed(3)})`);
+          gr.addColorStop(1, `rgba(${n.c[0]},${n.c[1]},${n.c[2]},0)`);
+          ctx.beginPath();
+          ctx.arc(0, 0, minR, 0, 6.2832);
+          ctx.fillStyle = gr;
+          ctx.fill();
+          ctx.restore();
+        });
+      }
 
-  // 2 — The High Priestess
-  { sym:'🌊', arc:'THE HIGH PRIESTESS',
-    title:'여교황 — 내면의 지혜',
-    desc:'지금은 외부의 소음보다 내면의 목소리를 들을 때예요. 누군가의 말이나 눈치에 흔들리지 말고, 조용히 자신 안으로 들어가 보세요. 이미 당신은 알고 있어요, 다만 인정하기가 두려웠을 뿐이에요. 답은 밖이 아닌 안에 있어요.',
-    tease:'여교황 카드가 전하는 당신 내면의 목소리, 전문 상담에서 더 자세히 풀어드릴게요', type:'inner', g:'tc-g3' },
+      /* ── Main render loop ── */
+      function drawFrame(now) {
+        rafId = requestAnimationFrame(drawFrame);
+        const t = (now - T0) * 0.001;
 
-  // 3 — The Empress
-  { sym:'🌺', arc:'THE EMPRESS',
-    title:'여황제 — 풍요와 창조',
-    desc:'지금은 당신이 가진 감성과 창의력이 빛을 발할 시기예요. 억눌러 왔던 표현들을 조금씩 꺼내봐도 좋아요. 관계도, 일도, 당신이 관심을 쏟는 모든 것들이 천천히 무르익고 있어요. 풍요는 억지로 끌어당기는 게 아니라 자연스럽게 넘쳐 흐르는 거예요.',
-    tease:'여황제가 예고하는 풍요로운 변화의 구체적인 방향, 리더와 함께 확인해 보세요', type:'growth', g:'tc-g1' },
+        /* smooth lerp toward target */
+        curX += (tgtX - curX) * 0.055;
+        curY += (tgtY - curY) * 0.055;
+        const nx = (curX - 0.5) * 2;   /* -1 … +1 */
+        const ny = (curY - 0.5) * 2;
 
-  // 4 — The Emperor
-  { sym:'🏔️', arc:'THE EMPEROR',
-    title:'황제 — 안정과 구조',
-    desc:'지금 당신에게 필요한 건 흔들리지 않는 중심이에요. 감정에 휩쓸리기보다 한 발짝 물러서서 전체를 바라보는 시각이 도움이 될 거예요. 작은 루틴과 구조가 지금의 불안을 잠재울 수 있어요. 스스로의 삶을 설계하는 건 결국 당신이에요.',
-    tease:'황제 카드가 알려주는 지금 당신에게 필요한 안정의 방향, 전문 상담으로 확인해 보세요', type:'stable', g:'tc-g5' },
+        ctx.clearRect(0, 0, W, H);
 
-  // 5 — The Hierophant
-  { sym:'🗝️', arc:'THE HIEROPHANT',
-    title:'교황 — 배움과 신뢰',
-    desc:'지금은 혼자 모든 걸 해결하려 하기보다 믿을 수 있는 누군가를 찾아볼 때예요. 선생님이든, 멘토든, 커뮤니티든 나보다 조금 더 앞서간 사람의 말에 귀 기울여 보세요. 이미 검증된 방법들 안에 당신에게 맞는 길이 숨어 있을 수 있어요. 배움은 언제나 새로운 문을 열어줘요.',
-    tease:'교황 카드가 가리키는 당신에게 맞는 배움과 연결의 실마리, 리더와 함께 찾아봐요', type:'stable', g:'tc-g2' },
+        /* 1. Nebula glow clouds */
+        drawNebulae(nx, ny);
 
-  // 6 — The Lovers
-  { sym:'❤️', arc:'THE LOVERS',
-    title:'연인 — 선택과 연결',
-    desc:'중요한 선택 앞에 서 있는 당신에게, 이 카드는 말해요. 머리가 아닌 가슴이 이끄는 방향으로 가세요. 그 선택이 관계든 진로든, 진정한 연결은 용기 있는 선택에서 시작돼요. 정답은 없어요, 당신이 선택한 길이 정답이 되는 거예요.',
-    tease:'연인 카드가 당신의 관계와 선택에 대해 전하는 메시지, 리더와 함께 풀어봐요', type:'relation', g:'tc-g2' },
+        /* 2. Stars */
+        stars.forEach(s => {
+          const tw = Math.sin(t * s.speed + s.phase);
+          const alpha = Math.max(0.04, Math.min(1, s.base + tw * s.amp));
+          const r = s.r * (0.87 + 0.13 * ((tw + 1) * 0.5));
+          const px = ((s.nx * W + nx * s.px) % W + W) % W;
+          const py = ((s.ny * H + ny * s.px) % H + H) % H;
+          const [cr, cg, cb] = s.col;
 
-  // 7 — The Chariot
-  { sym:'⚡', arc:'THE CHARIOT',
-    title:'전차 — 의지와 돌파',
-    desc:'지금 당신은 가야 할 방향을 알면서도 망설이고 있어요. 불확실함이 두렵겠지만 멈추는 것이 더 손해인 순간이에요. 두 발을 모아 앞으로 나아가는 집중력과 의지가 지금 당신에게 가장 필요한 에너지예요. 엑셀을 밟을 타이밍이에요.',
-    tease:'전차 카드가 알려주는 지금 당신이 돌파해야 할 것, 전문 상담에서 구체적으로 알아봐요', type:'action', g:'tc-g5' },
+          if (s.glow) {
+            /* bloom via shadowBlur — GPU-accelerated, no extra draw calls */
+            ctx.shadowColor = `rgba(${cr},${cg},${cb},${(alpha * 0.70).toFixed(2)})`;
+            ctx.shadowBlur = r * s.gR * (0.72 + 0.28 * ((tw + 1) * 0.5));
+          }
 
-  // 8 — Strength
-  { sym:'🔥', arc:'STRENGTH',
-    title:'힘 — 내면의 용기',
-    desc:'진짜 강함은 억세게 버티는 것이 아니라 부드럽게 품는 데 있어요. 지금 상황이 버겁게 느껴지더라도 당신 안에는 이미 그것을 감당할 힘이 있어요. 자신을 믿는 것, 그게 모든 것의 시작이에요. 조금 더 자신에게 너그러워져도 괜찮아요.',
-    tease:'힘 카드가 알려주는 지금 당신에게 필요한 구체적인 행동, 전문 상담에서 확인해 보세요', type:'inner', g:'tc-g2' },
+          ctx.beginPath();
+          ctx.arc(px, py, r, 0, 6.2832);
+          ctx.fillStyle = `rgba(${cr},${cg},${cb},${alpha.toFixed(3)})`;
+          ctx.fill();
 
-  // 9 — The Hermit
-  { sym:'🕯️', arc:'THE HERMIT',
-    title:'은둔자 — 성찰과 고독',
-    desc:'지금은 잠시 소음을 줄이고 혼자만의 시간이 필요한 때예요. SNS를 끄고, 남과의 비교를 멈추고, 조용히 자신에게 집중해 보세요. 고독은 외로움이 아니라 자기 자신을 더 깊이 이해하는 과정이에요. 그 침묵 안에서 다음 방향이 보이기 시작할 거예요.',
-    tease:'은둔자 카드가 전하는 지금 당신에게 필요한 성찰의 방향, 리더와 함께 찾아봐요', type:'inner', g:'tc-g3' },
+          if (s.glow) {
+            ctx.shadowBlur = 0;
+            ctx.shadowColor = 'transparent';
+          }
+        });
+      }
 
-  // 10 — Wheel of Fortune
-  { sym:'🎡', arc:'WHEEL OF FORTUNE',
-    title:'운명의 수레바퀴 — 전환점',
-    desc:'지금이 바로 중요한 흐름의 전환점에 서 있는 시기예요. 모든 것이 정체된 것 같아도 실은 보이지 않는 곳에서 변화가 이미 시작되고 있어요. 기회는 생각보다 가까운 곳에 있어요. 흐름에 몸을 맡기고, 오는 것을 두려움 없이 받아보세요.',
-    tease:'수레바퀴가 예고하는 당신 삶의 전환 시점과 방향, 전문 상담에서 구체적으로 알아봐요', type:'change', g:'tc-g4' },
+      /* ── Input: mouse ── */
+      window.addEventListener('mousemove', e => {
+        tgtX = e.clientX / window.innerWidth;
+        tgtY = e.clientY / window.innerHeight;
+      }, { passive: true });
 
-  // 11 — Justice
-  { sym:'⚖️', arc:'JUSTICE',
-    title:'정의 — 균형과 책임',
-    desc:'지금 당신이 느끼는 답답함은 어딘가 균형이 깨진 데서 비롯된 걸 수 있어요. 관계에서든 일에서든, 내가 너무 주고 있지는 않은지 혹은 너무 외면하고 있지는 않은지 돌아볼 시간이에요. 정직하게 자신을 들여다보는 것이 변화의 시작이에요. 공정함은 남에게만이 아니라 나 자신에게도 필요해요.',
-    tease:'정의 카드가 보여주는 지금 당신의 상황 속 균형점, 전문 리더와 함께 확인해요', type:'stable', g:'tc-g5' },
+      /* ── Input: gyroscope (mobile) ── */
+      window.addEventListener('deviceorientation', e => {
+        if (e.gamma == null) return;
+        tgtX = Math.max(0, Math.min(1, 0.5 + e.gamma / 90));
+        tgtY = Math.max(0, Math.min(1, 0.5 + (e.beta - 45) / 90));
+      }, { passive: true });
 
-  // 12 — The Hanged Man
-  { sym:'🌿', arc:'THE HANGED MAN',
-    title:'매달린 사람 — 기다림과 전환',
-    desc:'지금은 억지로 무언가를 밀어붙이기보다 멈추고 기다리는 것이 더 현명한 때예요. 같은 상황을 다른 각도에서 바라보면 보이지 않던 것들이 보이기 시작해요. 지금의 정체감은 도약을 위한 준비 과정일 수 있어요. 손을 놓는 것이 오히려 새로운 것을 잡을 수 있게 해줘요.',
-    tease:'매달린 사람 카드가 전하는 기다림의 진짜 의미, 리더와 함께 더 깊이 풀어봐요', type:'inner', g:'tc-g3' },
+      /* ── Resize ── */
+      let rsTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(rsTimer);
+        rsTimer = setTimeout(resize, 150);
+      }, { passive: true });
 
-  // 13 — Death
-  { sym:'🦋', arc:'DEATH',
-    title:'죽음 — 변화와 탈피',
-    desc:'걱정하지 마세요, 이 카드는 끝이 아니라 변화를 이야기해요. 지금 당신의 삶에서 낡아버린 무언가를 놓아줄 때가 된 거예요. 오래된 습관, 맞지 않는 관계, 자신을 옭아매는 믿음들. 그것들을 내려놓아야 진짜 새로운 챕터가 시작돼요.',
-    tease:'죽음 카드가 예고하는 당신 삶의 변화와 새로운 시작, 전문 상담에서 자세히 알아봐요', type:'change', g:'tc-g1' },
+      /* ── Pause when tab hidden ── */
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          cancelAnimationFrame(rafId);
+        } else {
+          rafId = requestAnimationFrame(drawFrame);
+        }
+      });
 
-  // 14 — Temperance
-  { sym:'🌸', arc:'TEMPERANCE',
-    title:'절제 — 조화와 균형',
-    desc:'지금 당신에게는 잠깐의 속도 조절이 필요해요. 너무 많은 것을 동시에 붙잡으려다 지치지 않았나요. 모든 것을 한 번에 해결하려 하지 않아도 돼요. 천천히, 하나씩, 지금 이 순간에 집중하는 것이 오히려 가장 빠른 길일 수 있어요.',
-    tease:'절제 카드가 알려주는 지금 당신에게 맞는 페이스와 방향, 리더와 함께 찾아봐요', type:'stable', g:'tc-g4' },
+      /* ── Boot ── */
+      resize();
+      rafId = requestAnimationFrame(drawFrame);
+    })();
 
-  // 15 — The Devil
-  { sym:'🔗', arc:'THE DEVIL',
-    title:'악마 — 집착과 해방',
-    desc:'지금 당신을 붙잡고 있는 것이 뭔지 알고 있나요. 두려움인지, 남의 시선인지, 아니면 놓기 싫은 관계인지. 그 사슬은 사실 언제든지 풀 수 있어요. 벗어나고 싶다면, 먼저 그것이 자신을 옭아매고 있다는 걸 인정하는 것부터 시작해요.',
-    tease:'악마 카드가 드러내는 당신을 가로막는 것과 해방의 실마리, 전문 상담으로 알아봐요', type:'change', g:'tc-g2' },
+    /* ── Tarot deck — Major Arcana 0–21 ── */
+    const DECK = [
+      // 0 — The Fool
+      {
+        sym: '🌈', arc: 'THE FOOL',
+        title: '광대 — 새로운 시작',
+        desc: '지금 당신은 아직 펼쳐지지 않은 이야기의 첫 페이지 앞에 서 있어요. 완벽하게 준비되지 않아도 괜찮아요, 일단 한 발을 내딛는 용기가 전부예요. 두려움보다 설렘이 앞서야 할 순간이에요. 새로운 시작은 항상 어딘가 어설프고 무모해 보이는 법이니까요.',
+        tease: '광대 카드가 예고하는 당신의 첫걸음이 어디로 향할지, 전문 리더와 함께 확인해 보세요', type: 'start', g: 'tc-g4'
+      },
 
-  // 16 — The Tower
-  { sym:'⛈️', arc:'THE TOWER',
-    title:'탑 — 붕괴와 각성',
-    desc:'갑작스러운 변화나 충격이 있었나요. 무너지는 것처럼 느껴지는 순간이지만, 사실 이건 오래된 허상이 걷히는 과정일 수 있어요. 진짜 토대 위에 다시 세우기 위한 필연적인 과정이에요. 무너진 뒤에야 비로소 무엇이 진짜인지 보이는 법이에요.',
-    tease:'탑 카드가 보여주는 지금 당신에게 일어나는 변화의 진짜 의미, 리더와 함께 풀어봐요', type:'change', g:'tc-g5' },
+      // 1 — The Magician
+      {
+        sym: '✨', arc: 'THE MAGICIAN',
+        title: '마법사 — 잠재력의 발현',
+        desc: '지금 당신 손 안에는 생각보다 많은 것들이 이미 쥐어져 있어요. 아직 꺼내지 않은 재능과 가능성이 당신 안에서 기다리고 있어요. 의심 대신 집중을 선택하면 원하는 것을 현실로 만들 수 있는 시기예요. 지금이 바로 행동에 옮길 때예요.',
+        tease: '마법사 카드가 드러내는 당신만의 숨겨진 가능성, 리더와 함께 구체적으로 풀어봐요', type: 'action', g: 'tc-g1'
+      },
 
-  // 17 — The Star
-  { sym:'⭐', arc:'THE STAR',
-    title:'별 — 희망과 회복',
-    desc:'가장 어두운 밤에야 별이 가장 밝게 빛나요. 지쳐있는 지금도 당신의 앞길을 비추는 빛은 꺼지지 않았어요. 포기하지 않고 한 발씩 나아가고 있는 자신을 믿어봐요. 지금의 노력이 쌓여 반드시 빛을 발하는 순간이 와요.',
-    tease:'별 카드가 전하는 구체적인 희망의 시기와 방향, 전문 상담에서 확인해 보세요', type:'growth', g:'tc-g5' },
+      // 2 — The High Priestess
+      {
+        sym: '🌊', arc: 'THE HIGH PRIESTESS',
+        title: '여교황 — 내면의 지혜',
+        desc: '지금은 외부의 소음보다 내면의 목소리를 들을 때예요. 누군가의 말이나 눈치에 흔들리지 말고, 조용히 자신 안으로 들어가 보세요. 이미 당신은 알고 있어요, 다만 인정하기가 두려웠을 뿐이에요. 답은 밖이 아닌 안에 있어요.',
+        tease: '여교황 카드가 전하는 당신 내면의 목소리, 전문 상담에서 더 자세히 풀어드릴게요', type: 'inner', g: 'tc-g3'
+      },
 
-  // 18 — The Moon
-  { sym:'🌙', arc:'THE MOON',
-    title:'달 — 직관과 불안',
-    desc:'지금 당신 안에는 아직 언어로 설명하기 어려운 감정들이 흔들리고 있어요. 불안할 수 있어요, 앞이 잘 보이지 않는 것 같은 느낌도 들 수 있어요. 하지만 그 혼란 속에 당신의 진짜 직관이 숨어 있어요. 두려움을 억누르기보다 조용히 마주해 보세요.',
-    tease:'달 카드가 드러내는 당신의 숨겨진 감정과 직관의 메시지, 리더와 함께 풀어봐요', type:'inner', g:'tc-g1' },
+      // 3 — The Empress
+      {
+        sym: '🌺', arc: 'THE EMPRESS',
+        title: '여황제 — 풍요와 창조',
+        desc: '지금은 당신이 가진 감성과 창의력이 빛을 발할 시기예요. 억눌러 왔던 표현들을 조금씩 꺼내봐도 좋아요. 관계도, 일도, 당신이 관심을 쏟는 모든 것들이 천천히 무르익고 있어요. 풍요는 억지로 끌어당기는 게 아니라 자연스럽게 넘쳐 흐르는 거예요.',
+        tease: '여황제가 예고하는 풍요로운 변화의 구체적인 방향, 리더와 함께 확인해 보세요', type: 'growth', g: 'tc-g1'
+      },
 
-  // 19 — The Sun
-  { sym:'☀️', arc:'THE SUN',
-    title:'태양 — 기쁨과 성공',
-    desc:'지금 당신 주변에는 생각보다 좋은 에너지가 모이고 있어요. 의심과 걱정을 잠시 내려놓고 지금 이 순간을 있는 그대로 느껴봐요. 오랫동안 바라왔던 것들이 서서히 현실로 다가오고 있어요. 당신은 충분히 그럴 자격이 있어요.',
-    tease:'태양 카드가 비추는 당신의 성공과 기쁨의 구체적인 영역, 전문 리더와 확인해요', type:'growth', g:'tc-g4' },
+      // 4 — The Emperor
+      {
+        sym: '🏔️', arc: 'THE EMPEROR',
+        title: '황제 — 안정과 구조',
+        desc: '지금 당신에게 필요한 건 흔들리지 않는 중심이에요. 감정에 휩쓸리기보다 한 발짝 물러서서 전체를 바라보는 시각이 도움이 될 거예요. 작은 루틴과 구조가 지금의 불안을 잠재울 수 있어요. 스스로의 삶을 설계하는 건 결국 당신이에요.',
+        tease: '황제 카드가 알려주는 지금 당신에게 필요한 안정의 방향, 전문 상담으로 확인해 보세요', type: 'stable', g: 'tc-g5'
+      },
 
-  // 20 — Judgement
-  { sym:'🎺', arc:'JUDGEMENT',
-    title:'심판 — 각성과 재출발',
-    desc:'과거의 선택과 지금의 자신 사이에서 무언가 화해가 필요한 시간일 수 있어요. 스스로를 너무 오래 판단하고 심판해 왔다면, 이제 용서하고 새롭게 시작해도 돼요. 지금 들리는 내면의 부름에 귀 기울여 보세요. 다시 일어서는 힘이 당신 안에 있어요.',
-    tease:'심판 카드가 전하는 당신의 재출발을 위한 메시지, 전문 상담에서 자세히 풀어봐요', type:'inner', g:'tc-g3' },
+      // 5 — The Hierophant
+      {
+        sym: '🗝️', arc: 'THE HIEROPHANT',
+        title: '교황 — 배움과 신뢰',
+        desc: '지금은 혼자 모든 걸 해결하려 하기보다 믿을 수 있는 누군가를 찾아볼 때예요. 선생님이든, 멘토든, 커뮤니티든 나보다 조금 더 앞서간 사람의 말에 귀 기울여 보세요. 이미 검증된 방법들 안에 당신에게 맞는 길이 숨어 있을 수 있어요. 배움은 언제나 새로운 문을 열어줘요.',
+        tease: '교황 카드가 가리키는 당신에게 맞는 배움과 연결의 실마리, 리더와 함께 찾아봐요', type: 'stable', g: 'tc-g2'
+      },
 
-  // 21 — The World
-  { sym:'🌍', arc:'THE WORLD',
-    title:'세계 — 완성과 성취',
-    desc:'오랫동안 해온 노력들이 하나로 모아지는 시기예요. 아직 실감이 나지 않더라도 당신은 분명히 한 챕터를 마무리하고 있어요. 이 완성이 끝이 아니라 더 넓은 세계로 나아가는 시작이에요. 스스로를 충분히 축하해 줘도 돼요.',
-    tease:'세계 카드가 예고하는 당신의 완성과 다음 단계, 리더와 함께 구체적으로 그려봐요', type:'growth', g:'tc-g1' },
-];
+      // 6 — The Lovers
+      {
+        sym: '❤️', arc: 'THE LOVERS',
+        title: '연인 — 선택과 연결',
+        desc: '중요한 선택 앞에 서 있는 당신에게, 이 카드는 말해요. 머리가 아닌 가슴이 이끄는 방향으로 가세요. 그 선택이 관계든 진로든, 진정한 연결은 용기 있는 선택에서 시작돼요. 정답은 없어요, 당신이 선택한 길이 정답이 되는 거예요.',
+        tease: '연인 카드가 당신의 관계와 선택에 대해 전하는 메시지, 리더와 함께 풀어봐요', type: 'relation', g: 'tc-g2'
+      },
 
-const FLIP_DURATION = 650;
-let picked = false;
-let lastCards = [];
-const resultEl = document.getElementById('tarotResult');
+      // 7 — The Chariot
+      {
+        sym: '⚡', arc: 'THE CHARIOT',
+        title: '전차 — 의지와 돌파',
+        desc: '지금 당신은 가야 할 방향을 알면서도 망설이고 있어요. 불확실함이 두렵겠지만 멈추는 것이 더 손해인 순간이에요. 두 발을 모아 앞으로 나아가는 집중력과 의지가 지금 당신에게 가장 필요한 에너지예요. 엑셀을 밟을 타이밍이에요.',
+        tease: '전차 카드가 알려주는 지금 당신이 돌파해야 할 것, 전문 상담에서 구체적으로 알아봐요', type: 'action', g: 'tc-g5'
+      },
 
-function shuffle(a){ return [...a].sort(()=>Math.random()-.5); }
+      // 8 — Strength
+      {
+        sym: '🔥', arc: 'STRENGTH',
+        title: '힘 — 내면의 용기',
+        desc: '진짜 강함은 억세게 버티는 것이 아니라 부드럽게 품는 데 있어요. 지금 상황이 버겁게 느껴지더라도 당신 안에는 이미 그것을 감당할 힘이 있어요. 자신을 믿는 것, 그게 모든 것의 시작이에요. 조금 더 자신에게 너그러워져도 괜찮아요.',
+        tease: '힘 카드가 알려주는 지금 당신에게 필요한 구체적인 행동, 전문 상담에서 확인해 보세요', type: 'inner', g: 'tc-g2'
+      },
 
-function renderTarot(){
-  let pool = DECK.filter(c => !lastCards.includes(c));
-  if(pool.length < 3) pool = DECK; /* reset if needed */
-  const cards = shuffle(pool).slice(0, 3);
-  lastCards = cards; /* ✅ Improvement: avoid repeat combos */
+      // 9 — The Hermit
+      {
+        sym: '🕯️', arc: 'THE HERMIT',
+        title: '은둔자 — 성찰과 고독',
+        desc: '지금은 잠시 소음을 줄이고 혼자만의 시간이 필요한 때예요. SNS를 끄고, 남과의 비교를 멈추고, 조용히 자신에게 집중해 보세요. 고독은 외로움이 아니라 자기 자신을 더 깊이 이해하는 과정이에요. 그 침묵 안에서 다음 방향이 보이기 시작할 거예요.',
+        tease: '은둔자 카드가 전하는 지금 당신에게 필요한 성찰의 방향, 리더와 함께 찾아봐요', type: 'inner', g: 'tc-g3'
+      },
 
-  const area = document.getElementById('tarotArea');
-  const frag = document.createDocumentFragment();
-  cards.forEach((card) => {
-    const wrap = document.createElement('div');
-    wrap.className = 't-wrap';
-    const cardEl = document.createElement('div');
-    cardEl.className = 't-card';
-    cardEl.innerHTML = `
+      // 10 — Wheel of Fortune
+      {
+        sym: '🎡', arc: 'WHEEL OF FORTUNE',
+        title: '운명의 수레바퀴 — 전환점',
+        desc: '지금이 바로 중요한 흐름의 전환점에 서 있는 시기예요. 모든 것이 정체된 것 같아도 실은 보이지 않는 곳에서 변화가 이미 시작되고 있어요. 기회는 생각보다 가까운 곳에 있어요. 흐름에 몸을 맡기고, 오는 것을 두려움 없이 받아보세요.',
+        tease: '수레바퀴가 예고하는 당신 삶의 전환 시점과 방향, 전문 상담에서 구체적으로 알아봐요', type: 'change', g: 'tc-g4'
+      },
+
+      // 11 — Justice
+      {
+        sym: '⚖️', arc: 'JUSTICE',
+        title: '정의 — 균형과 책임',
+        desc: '지금 당신이 느끼는 답답함은 어딘가 균형이 깨진 데서 비롯된 걸 수 있어요. 관계에서든 일에서든, 내가 너무 주고 있지는 않은지 혹은 너무 외면하고 있지는 않은지 돌아볼 시간이에요. 정직하게 자신을 들여다보는 것이 변화의 시작이에요. 공정함은 남에게만이 아니라 나 자신에게도 필요해요.',
+        tease: '정의 카드가 보여주는 지금 당신의 상황 속 균형점, 전문 리더와 함께 확인해요', type: 'stable', g: 'tc-g5'
+      },
+
+      // 12 — The Hanged Man
+      {
+        sym: '🌿', arc: 'THE HANGED MAN',
+        title: '매달린 사람 — 기다림과 전환',
+        desc: '지금은 억지로 무언가를 밀어붙이기보다 멈추고 기다리는 것이 더 현명한 때예요. 같은 상황을 다른 각도에서 바라보면 보이지 않던 것들이 보이기 시작해요. 지금의 정체감은 도약을 위한 준비 과정일 수 있어요. 손을 놓는 것이 오히려 새로운 것을 잡을 수 있게 해줘요.',
+        tease: '매달린 사람 카드가 전하는 기다림의 진짜 의미, 리더와 함께 더 깊이 풀어봐요', type: 'inner', g: 'tc-g3'
+      },
+
+      // 13 — Death
+      {
+        sym: '🦋', arc: 'DEATH',
+        title: '죽음 — 변화와 탈피',
+        desc: '걱정하지 마세요, 이 카드는 끝이 아니라 변화를 이야기해요. 지금 당신의 삶에서 낡아버린 무언가를 놓아줄 때가 된 거예요. 오래된 습관, 맞지 않는 관계, 자신을 옭아매는 믿음들. 그것들을 내려놓아야 진짜 새로운 챕터가 시작돼요.',
+        tease: '죽음 카드가 예고하는 당신 삶의 변화와 새로운 시작, 전문 상담에서 자세히 알아봐요', type: 'change', g: 'tc-g1'
+      },
+
+      // 14 — Temperance
+      {
+        sym: '🌸', arc: 'TEMPERANCE',
+        title: '절제 — 조화와 균형',
+        desc: '지금 당신에게는 잠깐의 속도 조절이 필요해요. 너무 많은 것을 동시에 붙잡으려다 지치지 않았나요. 모든 것을 한 번에 해결하려 하지 않아도 돼요. 천천히, 하나씩, 지금 이 순간에 집중하는 것이 오히려 가장 빠른 길일 수 있어요.',
+        tease: '절제 카드가 알려주는 지금 당신에게 맞는 페이스와 방향, 리더와 함께 찾아봐요', type: 'stable', g: 'tc-g4'
+      },
+
+      // 15 — The Devil
+      {
+        sym: '🔗', arc: 'THE DEVIL',
+        title: '악마 — 집착과 해방',
+        desc: '지금 당신을 붙잡고 있는 것이 뭔지 알고 있나요. 두려움인지, 남의 시선인지, 아니면 놓기 싫은 관계인지. 그 사슬은 사실 언제든지 풀 수 있어요. 벗어나고 싶다면, 먼저 그것이 자신을 옭아매고 있다는 걸 인정하는 것부터 시작해요.',
+        tease: '악마 카드가 드러내는 당신을 가로막는 것과 해방의 실마리, 전문 상담으로 알아봐요', type: 'change', g: 'tc-g2'
+      },
+
+      // 16 — The Tower
+      {
+        sym: '⛈️', arc: 'THE TOWER',
+        title: '탑 — 붕괴와 각성',
+        desc: '갑작스러운 변화나 충격이 있었나요. 무너지는 것처럼 느껴지는 순간이지만, 사실 이건 오래된 허상이 걷히는 과정일 수 있어요. 진짜 토대 위에 다시 세우기 위한 필연적인 과정이에요. 무너진 뒤에야 비로소 무엇이 진짜인지 보이는 법이에요.',
+        tease: '탑 카드가 보여주는 지금 당신에게 일어나는 변화의 진짜 의미, 리더와 함께 풀어봐요', type: 'change', g: 'tc-g5'
+      },
+
+      // 17 — The Star
+      {
+        sym: '⭐', arc: 'THE STAR',
+        title: '별 — 희망과 회복',
+        desc: '가장 어두운 밤에야 별이 가장 밝게 빛나요. 지쳐있는 지금도 당신의 앞길을 비추는 빛은 꺼지지 않았어요. 포기하지 않고 한 발씩 나아가고 있는 자신을 믿어봐요. 지금의 노력이 쌓여 반드시 빛을 발하는 순간이 와요.',
+        tease: '별 카드가 전하는 구체적인 희망의 시기와 방향, 전문 상담에서 확인해 보세요', type: 'growth', g: 'tc-g5'
+      },
+
+      // 18 — The Moon
+      {
+        sym: '🌙', arc: 'THE MOON',
+        title: '달 — 직관과 불안',
+        desc: '지금 당신 안에는 아직 언어로 설명하기 어려운 감정들이 흔들리고 있어요. 불안할 수 있어요, 앞이 잘 보이지 않는 것 같은 느낌도 들 수 있어요. 하지만 그 혼란 속에 당신의 진짜 직관이 숨어 있어요. 두려움을 억누르기보다 조용히 마주해 보세요.',
+        tease: '달 카드가 드러내는 당신의 숨겨진 감정과 직관의 메시지, 리더와 함께 풀어봐요', type: 'inner', g: 'tc-g1'
+      },
+
+      // 19 — The Sun
+      {
+        sym: '☀️', arc: 'THE SUN',
+        title: '태양 — 기쁨과 성공',
+        desc: '지금 당신 주변에는 생각보다 좋은 에너지가 모이고 있어요. 의심과 걱정을 잠시 내려놓고 지금 이 순간을 있는 그대로 느껴봐요. 오랫동안 바라왔던 것들이 서서히 현실로 다가오고 있어요. 당신은 충분히 그럴 자격이 있어요.',
+        tease: '태양 카드가 비추는 당신의 성공과 기쁨의 구체적인 영역, 전문 리더와 확인해요', type: 'growth', g: 'tc-g4'
+      },
+
+      // 20 — Judgement
+      {
+        sym: '🎺', arc: 'JUDGEMENT',
+        title: '심판 — 각성과 재출발',
+        desc: '과거의 선택과 지금의 자신 사이에서 무언가 화해가 필요한 시간일 수 있어요. 스스로를 너무 오래 판단하고 심판해 왔다면, 이제 용서하고 새롭게 시작해도 돼요. 지금 들리는 내면의 부름에 귀 기울여 보세요. 다시 일어서는 힘이 당신 안에 있어요.',
+        tease: '심판 카드가 전하는 당신의 재출발을 위한 메시지, 전문 상담에서 자세히 풀어봐요', type: 'inner', g: 'tc-g3'
+      },
+
+      // 21 — The World
+      {
+        sym: '🌍', arc: 'THE WORLD',
+        title: '세계 — 완성과 성취',
+        desc: '오랫동안 해온 노력들이 하나로 모아지는 시기예요. 아직 실감이 나지 않더라도 당신은 분명히 한 챕터를 마무리하고 있어요. 이 완성이 끝이 아니라 더 넓은 세계로 나아가는 시작이에요. 스스로를 충분히 축하해 줘도 돼요.',
+        tease: '세계 카드가 예고하는 당신의 완성과 다음 단계, 리더와 함께 구체적으로 그려봐요', type: 'growth', g: 'tc-g1'
+      },
+    ];
+
+    const FLIP_DURATION = 650;
+    let picked = false;
+    let lastCards = [];
+    const resultEl = document.getElementById('tarotResult');
+
+    function shuffle(a) { return [...a].sort(() => Math.random() - .5); }
+
+    function renderTarot() {
+      let pool = DECK.filter(c => !lastCards.includes(c));
+      if (pool.length < 3) pool = DECK; /* reset if needed */
+      const cards = shuffle(pool).slice(0, 3);
+      lastCards = cards; /* ✅ Improvement: avoid repeat combos */
+
+      const area = document.getElementById('tarotArea');
+      const frag = document.createDocumentFragment();
+      cards.forEach((card) => {
+        const wrap = document.createElement('div');
+        wrap.className = 't-wrap';
+        const cardEl = document.createElement('div');
+        cardEl.className = 't-card';
+        cardEl.innerHTML = `
       <div class="t-back">
         <div class="t-back-deco"></div>
         <div class="t-back-frame"></div>
@@ -1435,575 +2838,585 @@ function renderTarot(){
         <div class="t-sym">${card.sym}</div>
         <div class="t-arcana">${card.arc}</div>
         <div class="t-name">${card.title}</div>
-        <div class="t-hint">${card.desc.slice(0,55)}…</div>
+        <div class="t-hint">${card.desc.slice(0, 55)}…</div>
       </div>`;
-    cardEl.addEventListener('click', ()=>flipCard(cardEl, card));
-    wrap.appendChild(cardEl);
-    frag.appendChild(wrap);
-  });
-  area.innerHTML = '';
-  area.appendChild(frag);
-  resultEl.classList.remove('show');
-  document.getElementById('tarotPrompt').style.opacity = '1';
-  picked = false;
-}
-
-/* ── ✅ Fix: AudioContext lazy init on user interaction ── */
-let audioCtx = null;
-function playFlipSound(){
-  try {
-    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    osc.frequency.setValueAtTime(660, audioCtx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(330, audioCtx.currentTime + .18);
-    gain.gain.setValueAtTime(.08, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + .25);
-    osc.start(audioCtx.currentTime);
-    osc.stop(audioCtx.currentTime + .25);
-  } catch(e){}
-}
-
-/* Confetti particles on result reveal */
-function spawnParticles(){
-  const colors = ['#D4A6F0','#F0A0C4','#F5C8A0','#9B6FE0','#C8A84B'];
-  for(let i=0; i<10; i++){
-    const p = document.createElement('div');
-    p.className = 'particle';
-    const size = 4 + Math.random()*6;
-    p.style.cssText = `
-      width:${size}px; height:${size}px;
-      background:${colors[Math.floor(Math.random()*colors.length)]};
-      left:${20+Math.random()*60}%;
-      top:${30+Math.random()*30}%;
-      animation-duration:${.8+Math.random()*.6}s;
-      animation-delay:${Math.random()*.3}s;
-    `;
-    resultEl.appendChild(p);
-    setTimeout(()=>p.remove(), 1500);
-  }
-}
-
-function flipCard(cardEl, card){
-  if(picked) return;
-  picked = true;
-  playFlipSound();
-  cardEl.classList.add('flipped');
-  document.getElementById('tarotPrompt').style.opacity = '0';
-
-  setTimeout(()=>{
-    document.getElementById('resSym').textContent = card.sym;
-    document.getElementById('resTitle').textContent = card.title;
-    document.getElementById('resDesc').textContent = card.desc;
-    document.getElementById('resTease').textContent = '✨ ' + card.tease;
-    resultEl.classList.add('show');
-    /* ✅ Fix: block:'start' so result is always scrolled into full view */
-    setTimeout(()=>{
-      resultEl.scrollIntoView({behavior:'smooth', block:'start'});
-      spawnParticles();
-    }, 80);
-  }, FLIP_DURATION + 50);
-}
-
-function resetTarot(){
-  renderTarot();
-  /* Scroll back to tarot section so user sees freshly dealt cards */
-  setTimeout(() => scrollToSection('tarot-section'), 60);
-}
-/* ══ 22-CARD VISUAL DECK (Major Arcana) ══ */
-
-/* ── TarotLogicManager: state authority for deck selection ── */
-const TarotLogicManager = (() => {
-  const MAX = 5;
-  const _selected = new Set();           // stores card indices (0–21)
-  const _listeners = [];
-
-  return {
-    selectCard(id) {
-      if (_selected.has(id)) {
-        _selected.delete(id);
-      } else {
-        if (_selected.size >= MAX) return false;
-        _selected.add(id);
-      }
-      _listeners.forEach(fn => fn([..._selected]));
-      return true;
-    },
-    isSelected(id)   { return _selected.has(id); },
-    count()          { return _selected.size; },
-    getSelected()    { return [..._selected]; },
-    reset()          { _selected.clear(); _listeners.forEach(fn => fn([])); },
-    onSelectionChange(fn) { _listeners.push(fn); },
-    MAX_SELECT: MAX,
-  };
-})();
-
-const MAX_SELECT = TarotLogicManager.MAX_SELECT;
-let selectedCards = new Set();   // kept in sync with TarotLogicManager for legacy UI calls
-
-let deckSpread    = false;
-let deckAnimating = false;          // lock: block card clicks during spread
-let _spreadTimer  = null;           // ref: stale-timer cancellation
-let _resetTimer   = null;           // ref: stale --i reset cancellation
-let _deckObserver = null;           // ref: disconnect dangling IntersectionObserver
-
-/* Subscribe UI to logic-layer selection changes */
-TarotLogicManager.onSelectionChange(ids => {
-  selectedCards = new Set(ids);
-  updateSelectionBar();
-  /* Sync .selected class on DOM cards */
-  document.querySelectorAll('.deck-card').forEach(c => {
-    const idx = parseInt(c.dataset.idx, 10);
-    c.classList.toggle('selected', ids.includes(idx));
-  });
-  /* Auto-open fate modal when exactly 5 cards are selected */
-  if (ids.length === TarotLogicManager.MAX_SELECT) {
-    setTimeout(openFateModal, 320);
-  }
-});
-
-/* ── 22-node renderDeck ── */
-function renderDeck(){
-  /* FIX 1: Cancel any stale in-flight timers from a previous spread cycle
-     before nuking the DOM — prevents spreadDone firing on the fresh cards */
-  clearTimeout(_spreadTimer);
-  clearTimeout(_resetTimer);
-  _spreadTimer = null;
-  _resetTimer  = null;
-
-  /* FIX 2: Disconnect any dangling IntersectionObserver */
-  if(_deckObserver){ _deckObserver.disconnect(); _deckObserver = null; }
-
-  deckSpread    = false;
-  deckAnimating = false;
-
-  const area = document.getElementById('tarotArea');
-  const N = 22;
-  const SPREAD_X = Math.min(window.innerWidth * 0.46, 520);
-  const ARC_Y    = 130;
-  const MAX_ROT  = 22;
-  const frag = document.createDocumentFragment();
-
-  for(let i = 0; i < N; i++){
-    const t   = (i / (N - 1)) * 2 - 1;
-    const tx  = t * SPREAD_X;
-    const ty  = (t * t) * ARC_Y;
-    const rot = t * MAX_ROT;
-    const zi  = Math.round(11 - Math.abs(i - 10.5));
-
-    const card = document.createElement('div');
-    card.className = 'deck-card stacked';
-    card.dataset.idx = i;
-    card.innerHTML = `<div class="dc-deco"></div><div class="dc-frame"></div><div class="dc-star">✦</div>`;
-    card.style.setProperty('--tx',  `${tx.toFixed(1)}px`);
-    card.style.setProperty('--ty',  `${ty.toFixed(1)}px`);
-    card.style.setProperty('--rot', `${rot.toFixed(2)}deg`);
-    card.style.setProperty('--i',   i);
-    card.style.zIndex = zi;
-    /* ── Touch + Click: prevent ghost-click double-fire on mobile ── */
-    let _wasTouched = false;
-    card.addEventListener('touchstart', (e) => {
-      if (e.touches.length > 1) return; // ignore multi-touch
-      e.preventDefault();               // block ghost click (~300ms later)
-      e.stopPropagation();
-      _wasTouched = true;
-      toggleDeckCard(card, i);
-    }, { passive: false });
-    card.addEventListener('click', () => {
-      if (_wasTouched) { _wasTouched = false; return; } // swallow ghost click
-      toggleDeckCard(card, i);
-    });
-    frag.appendChild(card);
-  }
-
-  area.innerHTML = '';
-  area.appendChild(frag);
-  TarotLogicManager.reset();
-  updateSelectionBar();
-  document.getElementById('selection-bar').classList.add('visible');
-}
-
-/* ── Internal: fire the fan spread (cards must already be .stacked) ── */
-function spreadDeck(){
-  if(deckSpread) return;
-  deckSpread    = true;
-  deckAnimating = true;
-
-  const area  = document.getElementById('tarotArea');
-  const cards = area.querySelectorAll('.deck-card');
-  const N     = 22;
-
-  cards.forEach(c => c.classList.add('animating'));
-
-  /* Paint-flush guarantee: new task entry = at least one full paint of
-     .stacked position committed before transition fires */
-  _spreadTimer = setTimeout(() => {
-    cards.forEach(c => c.classList.remove('stacked'));
-
-    /* 20ms stagger × 21 gaps + 550ms last-card settle = ~970ms */
-    const spreadDone = (N - 1) * 20 + 550;
-    _resetTimer = setTimeout(() => {
-      area.querySelectorAll('.deck-card').forEach(c => {
-        c.style.setProperty('--i', 0);
-        c.classList.remove('animating');
+        cardEl.addEventListener('click', () => flipCard(cardEl, card));
+        wrap.appendChild(cardEl);
+        frag.appendChild(wrap);
       });
-      deckAnimating = false;
-      _resetTimer   = null;
-    }, spreadDone);
-
-    _spreadTimer = null;
-  }, 50);
-}
-
-/* ── Reusable: play (or replay) spread animation from any state ── */
-function playSpreadAnimation(){
-  clearTimeout(_spreadTimer);
-  clearTimeout(_resetTimer);
-  _spreadTimer = null;
-  _resetTimer  = null;
-  if(_deckObserver){ _deckObserver.disconnect(); _deckObserver = null; }
-
-  const area  = document.getElementById('tarotArea');
-  const cards = area.querySelectorAll('.deck-card');
-
-  /* Re-entry: instantly restack spread cards, reset selection */
-  if(deckSpread){
-    deckSpread    = false;
-    deckAnimating = false;
-    cards.forEach((c, idx) => {
-      c.classList.remove('selected', 'animating');
-      c.classList.add('stacked');
-      c.style.setProperty('--i', idx);
-    });
-    TarotLogicManager.reset();
-    updateSelectionBar();
-  }
-
-  /* Paint-flush before spread fires */
-  _spreadTimer = setTimeout(spreadDeck, 50);
-}
-
-function goToTarot(){
-  clearTimeout(_spreadTimer);
-  clearTimeout(_resetTimer);
-  _spreadTimer = null;
-  _resetTimer  = null;
-  if(_deckObserver){ _deckObserver.disconnect(); _deckObserver = null; }
-
-  deckSpread    = false;
-  deckAnimating = false;
-  TarotLogicManager.reset();
-  updateSelectionBar();
-
-  const area = document.getElementById('tarotArea');
-  area.querySelectorAll('.deck-card').forEach((c, idx) => {
-    c.classList.remove('selected', 'animating');
-    c.classList.add('stacked');
-    c.style.setProperty('--i', idx);
-  });
-
-  scrollToSection('tarot-section');
-
-  _deckObserver = new IntersectionObserver((entries, o) => {
-    if(entries[0].isIntersecting){
-      o.disconnect();
-      _deckObserver = null;
-      setTimeout(playSpreadAnimation, 300);
+      area.innerHTML = '';
+      area.appendChild(frag);
+      resultEl.classList.remove('show');
+      document.getElementById('tarotPrompt').style.opacity = '1';
+      picked = false;
     }
-  }, {threshold: 0.15});
-  _deckObserver.observe(document.getElementById('tarot-section'));
-}
 
-function toggleDeckCard(card, idx){
-  if(deckAnimating) return;
-
-  /* Already selected → allow deselect always */
-  if(!TarotLogicManager.isSelected(idx) && TarotLogicManager.count() >= TarotLogicManager.MAX_SELECT){
-    /* Visual reject: brief dim + block */
-    card.classList.remove('reject');
-    void card.offsetWidth; // reflow to restart animation
-    card.classList.add('reject');
-    card.addEventListener('animationend', () => card.classList.remove('reject'), { once: true });
-    return;
-  }
-
-  const changed = TarotLogicManager.selectCard(idx);
-  if(!changed) return;
-
-  card.classList.toggle('selected', TarotLogicManager.isSelected(idx));
-  updateSelectionBar();
-}
-
-function updateSelectionBar(){
-  const n = selectedCards.size;
-  document.getElementById('selCount').textContent = `(${n}/5)`;
-  const btn = document.getElementById('selNextBtn');
-  btn.classList.toggle('active', n === MAX_SELECT);
-}
-
-function onSelectionComplete(){
-  scrollToSection('cta-section');
-}
-
-/* ── Fate Summary Modal — pattern detection ── */
-const CARD_PATTERNS = {
-  change:   { name:'운명의 교차점', rare:'상위 8%',  desc:'변화와 전환의 에너지가 집중된 배열이에요. 이런 조합은 전체의 8% 미만에서 나타납니다.' },
-  inner:    { name:'내면의 각성',   rare:'상위 11%', desc:'내면과 직관의 카드가 겹쳐진 배열로, 자신에 대한 깊은 통찰이 열리는 흐름이에요.' },
-  growth:   { name:'풍요의 여명',   rare:'상위 13%', desc:'성장과 희망의 에너지가 겹친 조합으로 긍정적인 흐름이 감지돼요.' },
-  stable:   { name:'중심의 재건',   rare:'상위 15%', desc:'균형과 안정을 향한 에너지가 강하게 흐르는 배열이에요.' },
-  action:   { name:'돌파의 서막',   rare:'상위 9%',  desc:'행동과 의지의 에너지가 겹친 배열로, 결단력이 요구되는 시기를 나타내요.' },
-  relation: { name:'연결의 재편',   rare:'상위 7%',  desc:'관계와 연결의 에너지가 중심에 자리한 드문 배열이에요.' },
-  start:    { name:'새벽의 출발',   rare:'상위 12%', desc:'새출발과 가능성의 에너지가 담긴 배열이에요.' },
-  mixed:    { name:'역전의 발판',   rare:'상위 5%',  desc:'서로 다른 에너지가 균형 있게 공존하는 전체 5% 미만의 희귀한 배열이에요.' },
-};
-
-function detectPattern(cards) {
-  const freq = {};
-  cards.forEach(c => { freq[c.type] = (freq[c.type] || 0) + 1; });
-  const sorted = Object.entries(freq).sort((a,b) => b[1]-a[1]);
-  const [topType, topCount] = sorted[0];
-  if (topCount >= 3) return CARD_PATTERNS[topType] || CARD_PATTERNS.mixed;
-  if (sorted.length >= 2 && sorted[0][1] === sorted[1][1]) return CARD_PATTERNS.mixed;
-  return CARD_PATTERNS[topType] || CARD_PATTERNS.mixed;
-}
-
-function generateSummary(cards) {
-  const n  = c => c.title.split(' — ')[0];
-  const kw = c => c.title.split(' — ')[1] || '';
-  const c1 = cards[0], c3 = cards[2], c5 = cards[4];
-  const blurSeed = c3.desc.split('. ')[0];
-  return {
-    visible: `당신의 카드 배열은 <strong>${n(c1)}</strong>(${kw(c1)})의 흐름으로 열리고 <strong>${n(c5)}</strong>(${kw(c5)})으로 닫혀요. 흐름의 중심에 자리한 <strong>${n(c3)}</strong>이 이 배열의 핵심 에너지를 쥐고 있어요.`,
-    blurred: `${blurSeed}. 그리고 이 흐름 속에서 당신에게 지금 가장 중요한 시그널은 바로...`,
-  };
-}
-
-function openFateModal() {
-  const indices = TarotLogicManager.getSelected();
-  const cards   = indices.map(idx => DECK[idx]);
-
-  /* card list */
-  const list = document.getElementById('fateCardList');
-  list.innerHTML = '';
-  cards.forEach((card, i) => {
-    const name = card.title.split(' — ')[0];
-    const kw   = card.title.split(' — ')[1] || '';
-    const el   = document.createElement('div');
-    el.className = 'fate-card-item';
-    el.style.setProperty('--d', i);
-    el.innerHTML =
-      `<span class="fci-num">No.${i+1}</span>` +
-      `<span class="fci-sym">${card.sym}</span>` +
-      `<span class="fci-name">${name}</span>` +
-      (kw ? `<span class="fci-kw">${kw}</span>` : '') +
-      `<span class="fci-advice">핵심 조언</span>`;
-    list.appendChild(el);
-  });
-
-  /* pattern badge */
-  const pat = detectPattern(cards);
-  document.getElementById('fatePattern').innerHTML =
-    `<div class="fate-pattern-label">배열 패턴</div>` +
-    `<div class="fate-pattern-title">${pat.name}</div>` +
-    `<span class="fate-pattern-rare">${pat.rare}</span>` +
-    `<div class="fate-pattern-desc">${pat.desc}</div>`;
-
-  /* summary + blur */
-  const sum = generateSummary(cards);
-  document.getElementById('fateSummary').innerHTML =
-    `<div class="fate-summary-visible">${sum.visible}</div>` +
-    `<div class="fate-summary-blurred">${sum.blurred}</div>`;
-
-  document.getElementById('fateModal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeFateModal(doReset) {
-  document.getElementById('fateModal').classList.remove('open');
-  document.body.style.overflow = '';
-  if (doReset) goToTarot();
-}
-
-function proceedFromModal() {
-  closeFateModal(false);
-  onSelectionComplete();
-}
-
-renderDeck();
-
-/* ── Scroll-triggered spread: auto-play when tarot section enters viewport ── */
-let _scrollTriggerObserver = null;
-
-(function initScrollTrigger(){
-  const section = document.getElementById('tarot-section');
-  if(!section) return;
-
-  _scrollTriggerObserver = new IntersectionObserver((entries, observer) => {
-    if(!entries[0].isIntersecting) return;
-    if(deckAnimating || deckSpread) return;   // already running or done — skip
-
-    observer.unobserve(section);              // fire once per page load
-    setTimeout(playSpreadAnimation, 300);
-  }, { threshold: 0.35 });
-
-  _scrollTriggerObserver.observe(section);
-})();
-
-/* ── CTA handler ── */
-async function handleCTA(e){
-  e.preventDefault();
-  const inp = document.getElementById('ctaInput');
-  const btn = document.getElementById('ctaBtn');
-  const value = inp.value.trim();
-
-  if(!value){
-    inp.focus();
-    inp.style.borderColor = 'var(--accent3)';
-    inp.style.boxShadow = '0 0 0 3px rgba(240,160,196,.18)';
-    setTimeout(()=>{ inp.style.borderColor = ''; inp.style.boxShadow = ''; }, 2200);
-    return;
-  }
-
-  btn.disabled = true;
-  btn.textContent = '전송 중...';
-
-  try {
-    const res = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        access_key: '2ee88f3b-6854-4e3c-a2fe-563ad2b82df7',
-        subject: '[타로 상담 신청]',
-        from_name: 'Tarot Signal Landing Page',
-        name: value,
-        message: '카카오 아이디 / 이름: ' + value,
-        botcheck: '',
-      }),
-    });
-    const data = await res.json();
-    if(data.success){
-      btn.textContent = '신청 완료! ✨';
-      btn.style.background = 'linear-gradient(135deg,#34c77b,#2aab68)';
-      inp.value = '';
-      inp.disabled = true;
-      showToast('접수했어요. 24시간 안에 연락드릴게요 ✨');
-    } else {
-      showToast('전송에 실패했어요. 다시 시도해주세요.');
-      btn.disabled = false;
-      btn.textContent = '24시간 내 무료 상담 받기';
+    /* ── ✅ Fix: AudioContext lazy init on user interaction ── */
+    let audioCtx = null;
+    function playFlipSound() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.frequency.setValueAtTime(660, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(330, audioCtx.currentTime + .18);
+        gain.gain.setValueAtTime(.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + .25);
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + .25);
+      } catch (e) { }
     }
-  } catch(err){
-    showToast('네트워크 오류가 발생했어요. 다시 시도해주세요.');
-    btn.disabled = false;
-    btn.textContent = '24시간 내 무료 상담 받기';
-  }
-}
 
-/* ── IntersectionObserver — fade-up + stagger ── */
-const io = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.classList.add('visible');
-      /* Trigger stat counter if .stat-bar is in view */
-      e.target.querySelectorAll?.('[data-target]').forEach(el => animateCounter(el));
+    /* Confetti particles on result reveal */
+    function spawnParticles() {
+      const colors = ['#D4A6F0', '#F0A0C4', '#F5C8A0', '#9B6FE0', '#C8A84B'];
+      for (let i = 0; i < 10; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = 4 + Math.random() * 6;
+        p.style.cssText = `
+      width:${size}px; height:${size}px;
+      background:${colors[Math.floor(Math.random() * colors.length)]};
+      left:${20 + Math.random() * 60}%;
+      top:${30 + Math.random() * 30}%;
+      animation-duration:${.8 + Math.random() * .6}s;
+      animation-delay:${Math.random() * .3}s;
+    `;
+        resultEl.appendChild(p);
+        setTimeout(() => p.remove(), 1500);
+      }
     }
-  });
-}, {threshold:.1});
-document.querySelectorAll('.fade-up, .stagger-children').forEach(el=>io.observe(el));
 
-/* Also observe stat-bar separately */
-const statBar = document.querySelector('.stat-bar');
-if(statBar){
-  const statIO = new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        e.target.querySelectorAll('[data-target]').forEach(el=>animateCounter(el));
-        statIO.unobserve(e.target);
+    function flipCard(cardEl, card) {
+      if (picked) return;
+      picked = true;
+      playFlipSound();
+      cardEl.classList.add('flipped');
+      document.getElementById('tarotPrompt').style.opacity = '0';
+
+      setTimeout(() => {
+        document.getElementById('resSym').textContent = card.sym;
+        document.getElementById('resTitle').textContent = card.title;
+        document.getElementById('resDesc').textContent = card.desc;
+        document.getElementById('resTease').textContent = '✨ ' + card.tease;
+        resultEl.classList.add('show');
+        /* ✅ Fix: block:'start' so result is always scrolled into full view */
+        setTimeout(() => {
+          resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          spawnParticles();
+        }, 80);
+      }, FLIP_DURATION + 50);
+    }
+
+    function resetTarot() {
+      renderTarot();
+      /* Scroll back to tarot section so user sees freshly dealt cards */
+      setTimeout(() => scrollToSection('tarot-section'), 60);
+    }
+    /* ══ 22-CARD VISUAL DECK (Major Arcana) ══ */
+
+    /* ── TarotLogicManager: state authority for deck selection ── */
+    const TarotLogicManager = (() => {
+      const MAX = 5;
+      const _selected = new Set();           // stores card indices (0–21)
+      const _listeners = [];
+
+      return {
+        selectCard(id) {
+          if (_selected.has(id)) {
+            _selected.delete(id);
+          } else {
+            if (_selected.size >= MAX) return false;
+            _selected.add(id);
+          }
+          _listeners.forEach(fn => fn([..._selected]));
+          return true;
+        },
+        isSelected(id) { return _selected.has(id); },
+        count() { return _selected.size; },
+        getSelected() { return [..._selected]; },
+        reset() { _selected.clear(); _listeners.forEach(fn => fn([])); },
+        onSelectionChange(fn) { _listeners.push(fn); },
+        MAX_SELECT: MAX,
+      };
+    })();
+
+    const MAX_SELECT = TarotLogicManager.MAX_SELECT;
+    let selectedCards = new Set();   // kept in sync with TarotLogicManager for legacy UI calls
+
+    let deckSpread = false;
+    let deckAnimating = false;          // lock: block card clicks during spread
+    let _spreadTimer = null;           // ref: stale-timer cancellation
+    let _resetTimer = null;           // ref: stale --i reset cancellation
+    let _deckObserver = null;           // ref: disconnect dangling IntersectionObserver
+
+    /* Subscribe UI to logic-layer selection changes */
+    TarotLogicManager.onSelectionChange(ids => {
+      selectedCards = new Set(ids);
+      updateSelectionBar();
+      /* Sync .selected class on DOM cards */
+      document.querySelectorAll('.deck-card').forEach(c => {
+        const idx = parseInt(c.dataset.idx, 10);
+        c.classList.toggle('selected', ids.includes(idx));
+      });
+      /* Auto-open fate modal when exactly 5 cards are selected */
+      if (ids.length === TarotLogicManager.MAX_SELECT) {
+        setTimeout(openFateModal, 320);
       }
     });
-  }, {threshold:.5});
-  statIO.observe(statBar);
-}
 
-/* ── Stats count-up animation ── */
-function animateCounter(el){
-  if(el.dataset.counted) return;
-  el.dataset.counted = '1';
-  const target = parseFloat(el.dataset.target);
-  const suffix = el.dataset.suffix || '';
-  const decimal = parseInt(el.dataset.decimal || '0');
-  const duration = 1400;
-  const start = Date.now();
-  const update = ()=>{
-    const elapsed = Date.now() - start;
-    const pct = Math.min(elapsed / duration, 1);
-    const eased = 1 - Math.pow(1 - pct, 3);
-    const current = eased * target;
-    el.textContent = (decimal > 0 ? current.toFixed(decimal) : Math.round(current).toLocaleString()) + suffix;
-    if(pct < 1) requestAnimationFrame(update);
-  };
-  requestAnimationFrame(update);
-}
+    /* ── 22-node renderDeck ── */
+    function renderDeck() {
+      /* FIX 1: Cancel any stale in-flight timers from a previous spread cycle
+         before nuking the DOM — prevents spreadDone firing on the fresh cards */
+      clearTimeout(_spreadTimer);
+      clearTimeout(_resetTimer);
+      _spreadTimer = null;
+      _resetTimer = null;
 
-/* ── Kakao SDK init ── */
-(function initKakao(){
-  if(window.Kakao && !Kakao.isInitialized()){
-    Kakao.init('YOUR_APP_KEY'); // ← Kakao Developers JS 앱 키로 교체
-  }
-})();
+      /* FIX 2: Disconnect any dangling IntersectionObserver */
+      if (_deckObserver) { _deckObserver.disconnect(); _deckObserver = null; }
 
-/* ── Kakao share ── */
-function shareKakao(){
-  if(!window.Kakao || !Kakao.isInitialized()){
-    showToast('카카오 설정을 확인해주세요.');
-    return;
-  }
-  const cardTitle = document.getElementById('resTitle')?.innerText || '오늘의 타로 카드';
-  const cardDesc  = document.getElementById('resDesc')?.innerText  || '당신에게 온 메시지를 확인해보세요.';
-  Kakao.Share.sendDefault({
-    objectType: 'feed',
-    content: {
-      title: `✨ ${cardTitle} — 오늘 당신에게 온 시그널`,
-      description: cardDesc.length > 80 ? cardDesc.slice(0,77)+'…' : cardDesc,
-      imageUrl: 'https://tarotsignals.com/og-share.jpg', // ← 실제 OG 이미지 URL로 교체
-      link: { mobileWebUrl: location.href, webUrl: location.href },
-    },
-    buttons: [{
-      title: '나도 카드 뽑아보기 🔮',
-      link: { mobileWebUrl: location.href, webUrl: location.href },
-    }],
-  });
-}
+      deckSpread = false;
+      deckAnimating = false;
 
-/* ── Save as PNG ── */
-function saveResultAsImage(){
-  const el = document.getElementById('tarotResult');
-  if(!el || !el.classList.contains('show')){
-    showToast('먼저 카드를 뽑아주세요 🔮');
-    return;
-  }
-  /* Scroll element into view first so html2canvas captures fully on mobile */
-  el.scrollIntoView({behavior:'smooth', block:'center'});
-  showToast('이미지 저장 중... ✨');
-  setTimeout(() => {
-    html2canvas(el, {
-      backgroundColor: '#FAF7FF',
-      scale: 2,
-      useCORS: true,
-      allowTaint: true,
-      scrollX: 0,
-      scrollY: -window.scrollY, /* Fix: correct canvas offset */
-      windowWidth: document.documentElement.scrollWidth,
-      windowHeight: document.documentElement.scrollHeight,
-    }).then(canvas => {
-      const a = document.createElement('a');
-      a.download = 'tarot-result.png';
-      a.href = canvas.toDataURL('image/png');
-      a.click();
-    }).catch(() => showToast('저장에 실패했어요. 다시 시도해주세요.'));
-  }, 450); /* wait for scroll to settle */
-}
-</script>
+      const area = document.getElementById('tarotArea');
+      const N = 22;
+      const SPREAD_X = Math.min(window.innerWidth * 0.46, 520);
+      const ARC_Y = 130;
+      const MAX_ROT = 22;
+      const frag = document.createDocumentFragment();
+
+      for (let i = 0; i < N; i++) {
+        const t = (i / (N - 1)) * 2 - 1;
+        const tx = t * SPREAD_X;
+        const ty = (t * t) * ARC_Y;
+        const rot = t * MAX_ROT;
+        const zi = Math.round(11 - Math.abs(i - 10.5));
+
+        const card = document.createElement('div');
+        card.className = 'deck-card stacked';
+        card.dataset.idx = i;
+        card.innerHTML = `<div class="dc-deco"></div><div class="dc-frame"></div><div class="dc-star">✦</div>`;
+        card.style.setProperty('--tx', `${tx.toFixed(1)}px`);
+        card.style.setProperty('--ty', `${ty.toFixed(1)}px`);
+        card.style.setProperty('--rot', `${rot.toFixed(2)}deg`);
+        card.style.setProperty('--i', i);
+        card.style.zIndex = zi;
+        /* ── Touch + Click: prevent ghost-click double-fire on mobile ── */
+        let _wasTouched = false;
+        card.addEventListener('touchstart', (e) => {
+          if (e.touches.length > 1) return; // ignore multi-touch
+          e.preventDefault();               // block ghost click (~300ms later)
+          e.stopPropagation();
+          _wasTouched = true;
+          toggleDeckCard(card, i);
+        }, { passive: false });
+        card.addEventListener('click', () => {
+          if (_wasTouched) { _wasTouched = false; return; } // swallow ghost click
+          toggleDeckCard(card, i);
+        });
+        frag.appendChild(card);
+      }
+
+      area.innerHTML = '';
+      area.appendChild(frag);
+      TarotLogicManager.reset();
+      updateSelectionBar();
+      document.getElementById('selection-bar').classList.add('visible');
+    }
+
+    /* ── Internal: fire the fan spread (cards must already be .stacked) ── */
+    function spreadDeck() {
+      if (deckSpread) return;
+      deckSpread = true;
+      deckAnimating = true;
+
+      const area = document.getElementById('tarotArea');
+      const cards = area.querySelectorAll('.deck-card');
+      const N = 22;
+
+      cards.forEach(c => c.classList.add('animating'));
+
+      /* Paint-flush guarantee: new task entry = at least one full paint of
+         .stacked position committed before transition fires */
+      _spreadTimer = setTimeout(() => {
+        cards.forEach(c => c.classList.remove('stacked'));
+
+        /* 20ms stagger × 21 gaps + 550ms last-card settle = ~970ms */
+        const spreadDone = (N - 1) * 20 + 550;
+        _resetTimer = setTimeout(() => {
+          area.querySelectorAll('.deck-card').forEach(c => {
+            c.style.setProperty('--i', 0);
+            c.classList.remove('animating');
+          });
+          deckAnimating = false;
+          _resetTimer = null;
+        }, spreadDone);
+
+        _spreadTimer = null;
+      }, 50);
+    }
+
+    /* ── Reusable: play (or replay) spread animation from any state ── */
+    function playSpreadAnimation() {
+      clearTimeout(_spreadTimer);
+      clearTimeout(_resetTimer);
+      _spreadTimer = null;
+      _resetTimer = null;
+      if (_deckObserver) { _deckObserver.disconnect(); _deckObserver = null; }
+
+      const area = document.getElementById('tarotArea');
+      const cards = area.querySelectorAll('.deck-card');
+
+      /* Re-entry: instantly restack spread cards, reset selection */
+      if (deckSpread) {
+        deckSpread = false;
+        deckAnimating = false;
+        cards.forEach((c, idx) => {
+          c.classList.remove('selected', 'animating');
+          c.classList.add('stacked');
+          c.style.setProperty('--i', idx);
+        });
+        TarotLogicManager.reset();
+        updateSelectionBar();
+      }
+
+      /* Paint-flush before spread fires */
+      _spreadTimer = setTimeout(spreadDeck, 50);
+    }
+
+    function goToTarot() {
+      clearTimeout(_spreadTimer);
+      clearTimeout(_resetTimer);
+      _spreadTimer = null;
+      _resetTimer = null;
+      if (_deckObserver) { _deckObserver.disconnect(); _deckObserver = null; }
+
+      deckSpread = false;
+      deckAnimating = false;
+      TarotLogicManager.reset();
+      updateSelectionBar();
+
+      const area = document.getElementById('tarotArea');
+      area.querySelectorAll('.deck-card').forEach((c, idx) => {
+        c.classList.remove('selected', 'animating');
+        c.classList.add('stacked');
+        c.style.setProperty('--i', idx);
+      });
+
+      scrollToSection('tarot-section');
+
+      _deckObserver = new IntersectionObserver((entries, o) => {
+        if (entries[0].isIntersecting) {
+          o.disconnect();
+          _deckObserver = null;
+          setTimeout(playSpreadAnimation, 300);
+        }
+      }, { threshold: 0.15 });
+      _deckObserver.observe(document.getElementById('tarot-section'));
+    }
+
+    function toggleDeckCard(card, idx) {
+      if (deckAnimating) return;
+
+      /* Already selected → allow deselect always */
+      if (!TarotLogicManager.isSelected(idx) && TarotLogicManager.count() >= TarotLogicManager.MAX_SELECT) {
+        /* Visual reject: brief dim + block */
+        card.classList.remove('reject');
+        void card.offsetWidth; // reflow to restart animation
+        card.classList.add('reject');
+        card.addEventListener('animationend', () => card.classList.remove('reject'), { once: true });
+        return;
+      }
+
+      const changed = TarotLogicManager.selectCard(idx);
+      if (!changed) return;
+
+      card.classList.toggle('selected', TarotLogicManager.isSelected(idx));
+      updateSelectionBar();
+    }
+
+    function updateSelectionBar() {
+      const n = selectedCards.size;
+      document.getElementById('selCount').textContent = `(${n}/5)`;
+      const btn = document.getElementById('selNextBtn');
+      btn.classList.toggle('active', n === MAX_SELECT);
+    }
+
+    function onSelectionComplete() {
+      scrollToSection('cta-section');
+    }
+
+    /* ── Fate Summary Modal — pattern detection ── */
+    const CARD_PATTERNS = {
+      change: { name: '운명의 교차점', rare: '상위 8%', desc: '변화와 전환의 에너지가 집중된 배열이에요. 이런 조합은 전체의 8% 미만에서 나타납니다.' },
+      inner: { name: '내면의 각성', rare: '상위 11%', desc: '내면과 직관의 카드가 겹쳐진 배열로, 자신에 대한 깊은 통찰이 열리는 흐름이에요.' },
+      growth: { name: '풍요의 여명', rare: '상위 13%', desc: '성장과 희망의 에너지가 겹친 조합으로 긍정적인 흐름이 감지돼요.' },
+      stable: { name: '중심의 재건', rare: '상위 15%', desc: '균형과 안정을 향한 에너지가 강하게 흐르는 배열이에요.' },
+      action: { name: '돌파의 서막', rare: '상위 9%', desc: '행동과 의지의 에너지가 겹친 배열로, 결단력이 요구되는 시기를 나타내요.' },
+      relation: { name: '연결의 재편', rare: '상위 7%', desc: '관계와 연결의 에너지가 중심에 자리한 드문 배열이에요.' },
+      start: { name: '새벽의 출발', rare: '상위 12%', desc: '새출발과 가능성의 에너지가 담긴 배열이에요.' },
+      mixed: { name: '역전의 발판', rare: '상위 5%', desc: '서로 다른 에너지가 균형 있게 공존하는 전체 5% 미만의 희귀한 배열이에요.' },
+    };
+
+    function detectPattern(cards) {
+      const freq = {};
+      cards.forEach(c => { freq[c.type] = (freq[c.type] || 0) + 1; });
+      const sorted = Object.entries(freq).sort((a, b) => b[1] - a[1]);
+      const [topType, topCount] = sorted[0];
+      if (topCount >= 3) return CARD_PATTERNS[topType] || CARD_PATTERNS.mixed;
+      if (sorted.length >= 2 && sorted[0][1] === sorted[1][1]) return CARD_PATTERNS.mixed;
+      return CARD_PATTERNS[topType] || CARD_PATTERNS.mixed;
+    }
+
+    function generateSummary(cards) {
+      const n = c => c.title.split(' — ')[0];
+      const kw = c => c.title.split(' — ')[1] || '';
+      const c1 = cards[0], c3 = cards[2], c5 = cards[4];
+      const blurSeed = c3.desc.split('. ')[0];
+      return {
+        visible: `당신의 카드 배열은 <strong>${n(c1)}</strong>(${kw(c1)})의 흐름으로 열리고 <strong>${n(c5)}</strong>(${kw(c5)})으로 닫혀요. 흐름의 중심에 자리한 <strong>${n(c3)}</strong>이 이 배열의 핵심 에너지를 쥐고 있어요.`,
+        blurred: `${blurSeed}. 그리고 이 흐름 속에서 당신에게 지금 가장 중요한 시그널은 바로...`,
+      };
+    }
+
+    function openFateModal() {
+      const indices = TarotLogicManager.getSelected();
+      const cards = indices.map(idx => DECK[idx]);
+
+      /* card list */
+      const list = document.getElementById('fateCardList');
+      list.innerHTML = '';
+      cards.forEach((card, i) => {
+        const name = card.title.split(' — ')[0];
+        const kw = card.title.split(' — ')[1] || '';
+        const el = document.createElement('div');
+        el.className = 'fate-card-item';
+        el.style.setProperty('--d', i);
+        el.innerHTML =
+          `<span class="fci-num">No.${i + 1}</span>` +
+          `<span class="fci-sym">${card.sym}</span>` +
+          `<span class="fci-name">${name}</span>` +
+          (kw ? `<span class="fci-kw">${kw}</span>` : '') +
+          `<span class="fci-advice">핵심 조언</span>`;
+        list.appendChild(el);
+      });
+
+      /* pattern badge */
+      const pat = detectPattern(cards);
+      document.getElementById('fatePattern').innerHTML =
+        `<div class="fate-pattern-label">배열 패턴</div>` +
+        `<div class="fate-pattern-title">${pat.name}</div>` +
+        `<span class="fate-pattern-rare">${pat.rare}</span>` +
+        `<div class="fate-pattern-desc">${pat.desc}</div>`;
+
+      /* summary + blur */
+      const sum = generateSummary(cards);
+      document.getElementById('fateSummary').innerHTML =
+        `<div class="fate-summary-visible">${sum.visible}</div>` +
+        `<div class="fate-summary-blurred">${sum.blurred}</div>`;
+
+      document.getElementById('fateModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeFateModal(doReset) {
+      document.getElementById('fateModal').classList.remove('open');
+      document.body.style.overflow = '';
+      if (doReset) goToTarot();
+    }
+
+    function proceedFromModal() {
+      closeFateModal(false);
+      onSelectionComplete();
+    }
+
+    renderDeck();
+
+    /* ── Scroll-triggered spread: auto-play when tarot section enters viewport ── */
+    let _scrollTriggerObserver = null;
+
+    (function initScrollTrigger() {
+      const section = document.getElementById('tarot-section');
+      if (!section) return;
+
+      _scrollTriggerObserver = new IntersectionObserver((entries, observer) => {
+        if (!entries[0].isIntersecting) return;
+        if (deckAnimating || deckSpread) return;   // already running or done — skip
+
+        observer.unobserve(section);              // fire once per page load
+        setTimeout(playSpreadAnimation, 300);
+      }, { threshold: 0.35 });
+
+      _scrollTriggerObserver.observe(section);
+    })();
+
+    /* ── CTA handler ── */
+    async function handleCTA(e) {
+      e.preventDefault();
+      const inp = document.getElementById('ctaInput');
+      const btn = document.getElementById('ctaBtn');
+      const value = inp.value.trim();
+
+      if (!value) {
+        inp.focus();
+        inp.style.borderColor = 'var(--accent3)';
+        inp.style.boxShadow = '0 0 0 3px rgba(240,160,196,.18)';
+        setTimeout(() => { inp.style.borderColor = ''; inp.style.boxShadow = ''; }, 2200);
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '전송 중...';
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: '2ee88f3b-6854-4e3c-a2fe-563ad2b82df7',
+            subject: '[타로 상담 신청]',
+            from_name: 'Tarot Signal Landing Page',
+            name: value,
+            message: '카카오 아이디 / 이름: ' + value,
+            botcheck: '',
+          }),
+        });
+        const data = await res.json();
+        if (data.success) {
+          btn.textContent = '신청 완료! ✨';
+          btn.style.background = 'linear-gradient(135deg,#34c77b,#2aab68)';
+          inp.value = '';
+          inp.disabled = true;
+          showToast('접수했어요. 24시간 안에 연락드릴게요 ✨');
+        } else {
+          showToast('전송에 실패했어요. 다시 시도해주세요.');
+          btn.disabled = false;
+          btn.textContent = '24시간 내 무료 상담 받기';
+        }
+      } catch (err) {
+        showToast('네트워크 오류가 발생했어요. 다시 시도해주세요.');
+        btn.disabled = false;
+        btn.textContent = '24시간 내 무료 상담 받기';
+      }
+    }
+
+    /* ── IntersectionObserver — fade-up + stagger ── */
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          /* Trigger stat counter if .stat-bar is in view */
+          e.target.querySelectorAll?.('[data-target]').forEach(el => animateCounter(el));
+        }
+      });
+    }, { threshold: .1 });
+    document.querySelectorAll('.fade-up, .stagger-children').forEach(el => io.observe(el));
+
+    /* Also observe stat-bar separately */
+    const statBar = document.querySelector('.stat-bar');
+    if (statBar) {
+      const statIO = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.querySelectorAll('[data-target]').forEach(el => animateCounter(el));
+            statIO.unobserve(e.target);
+          }
+        });
+      }, { threshold: .5 });
+      statIO.observe(statBar);
+    }
+
+    /* ── Stats count-up animation ── */
+    function animateCounter(el) {
+      if (el.dataset.counted) return;
+      el.dataset.counted = '1';
+      const target = parseFloat(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const decimal = parseInt(el.dataset.decimal || '0');
+      const duration = 1400;
+      const start = Date.now();
+      const update = () => {
+        const elapsed = Date.now() - start;
+        const pct = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - pct, 3);
+        const current = eased * target;
+        el.textContent = (decimal > 0 ? current.toFixed(decimal) : Math.round(current).toLocaleString()) + suffix;
+        if (pct < 1) requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+    }
+
+    /* ── Kakao share (lazy load SDK) ── */
+    async function shareKakao() {
+      if (!window.Kakao || !Kakao.isInitialized()) {
+        await new Promise((res, rej) => {
+          const s = document.createElement('script');
+          s.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js';
+          s.crossOrigin = 'anonymous';
+          s.onload = () => { Kakao.init('YOUR_APP_KEY'); res(); };
+          s.onerror = rej;
+          document.head.appendChild(s);
+        }).catch(() => { showToast('카카오 설정을 확인해주세요.'); return; });
+        if (!window.Kakao || !Kakao.isInitialized()) return;
+      }
+      const cardTitle = document.getElementById('resTitle')?.innerText || '오늘의 타로 카드';
+      const cardDesc = document.getElementById('resDesc')?.innerText || '당신에게 온 메시지를 확인해보세요.';
+      Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: {
+          title: `✨ ${cardTitle} — 오늘 당신에게 온 시그널`,
+          description: cardDesc.length > 80 ? cardDesc.slice(0, 77) + '…' : cardDesc,
+          imageUrl: 'https://tarotsignals.com/og-share.jpg', // ← 실제 OG 이미지 URL로 교체
+          link: { mobileWebUrl: location.href, webUrl: location.href },
+        },
+        buttons: [{
+          title: '나도 카드 뽑아보기 🔮',
+          link: { mobileWebUrl: location.href, webUrl: location.href },
+        }],
+      });
+    }
+
+    /* ── Save as PNG (lazy load html2canvas) ── */
+    async function saveResultAsImage() {
+      const el = document.getElementById('tarotResult');
+      if (!el || !el.classList.contains('show')) {
+        showToast('먼저 카드를 뽑아주세요 🔮');
+        return;
+      }
+      if (!window.html2canvas) {
+        await new Promise((res, rej) => {
+          const s = document.createElement('script');
+          s.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+          s.onload = res; s.onerror = rej;
+          document.head.appendChild(s);
+        }).catch(() => { showToast('저장에 실패했어요. 다시 시도해주세요.'); return; });
+        if (!window.html2canvas) return;
+      }
+      /* Scroll element into view first so html2canvas captures fully on mobile */
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('이미지 저장 중... ✨');
+      setTimeout(() => {
+        html2canvas(el, {
+          backgroundColor: '#FAF7FF',
+          scale: 2,
+          useCORS: true,
+          allowTaint: true,
+          scrollX: 0,
+          scrollY: -window.scrollY, /* Fix: correct canvas offset */
+          windowWidth: document.documentElement.scrollWidth,
+          windowHeight: document.documentElement.scrollHeight,
+        }).then(canvas => {
+          const a = document.createElement('a');
+          a.download = 'tarot-result.png';
+          a.href = canvas.toDataURL('image/png');
+          a.click();
+        }).catch(() => showToast('저장에 실패했어요. 다시 시도해주세요.'));
+      }, 450); /* wait for scroll to settle */
+    }
+  </script>
 </body>
+
 </html>
